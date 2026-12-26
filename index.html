@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدينة Windows العجيبة — حكايات الأحداث | Event IDs</title>
+<meta name="description" content="تعلّم Windows Event IDs عبر حكايات أطفال تفاعلية: اقرأ القصة، افهم الدليل التقني، واختبر نفسك كمحقق SOC L1. 10 مغامرات و55 حدثاً في مدينة Windows العجيبة.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='8' y='8' width='84' height='84' rx='22' fill='%232927CE' stroke='%23060414' stroke-width='6'/%3E%3Cline x1='50' y1='10' x2='50' y2='90' stroke='%23060414' stroke-width='5'/%3E%3Cline x1='10' y1='50' x2='90' y2='50' stroke='%23060414' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23FEE1AD'/%3E%3Ccircle cx='68' cy='32' r='7' fill='%23FEE1AD'/%3E%3Cpath d='M30 72 Q50 84 70 72' stroke='%23FEE1AD' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   مدينة Windows العجيبة — HelloWord playful design system
+   Colors: cream #FEE1AD / ink #060414 / red #E32500 / blue #2927CE
+           yellow #FAAC0A / gray #D8D5D5 / orange #A8360D
+   ============================================================ */
+:root{
+  --ink:#060414;
+  --cream:#FEE1AD;
+  --paper:#FFF6E3;
+  --red:#E32500;
+  --blue:#2927CE;
+  --yellow:#FAAC0A;
+  --gray:#D8D5D5;
+  --brown:#59261F;
+  --orange:#A8360D;
+  --green:#2E9E5B;
+  --purple:#7B4FD1;
+  --blue-soft:#C9C6F5;
+  --red-soft:#F6C2B6;
+  --yellow-soft:#FBE3A9;
+  --gray-soft:#EFECEC;
+  --green-soft:#BFE5CC;
+  --orange-soft:#F2CDB4;
+  --purple-soft:#DFD3F3;
+  --radius:22px;
+  --border:3px solid var(--ink);
+  --shadow:6px 6px 0 var(--ink);
+  --shadow-lg:10px 10px 0 var(--ink);
+  --font:'Baloo Bhaijaan 2','Segoe UI',Tahoma,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.7;
+  overflow-x:hidden;
+}
+img,svg{max-width:100%;height:auto}
+button{font-family:inherit;color:inherit}
+::selection{background:var(--yellow);color:var(--ink)}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.hidden{display:none !important}
+
+/* ============ Buttons ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:inherit;font-weight:700;font-size:1.02rem;line-height:1.4;
+  padding:11px 26px;border:var(--border);border-radius:999px;cursor:pointer;
+  background:var(--paper);color:var(--ink);
+  box-shadow:4px 4px 0 var(--ink);
+  transition:transform .14s ease,box-shadow .14s ease,background .14s ease;
+  text-decoration:none;
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn-primary{background:var(--ink);color:var(--cream)}
+.btn-yellow{background:var(--yellow);color:var(--ink)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-ghost{background:transparent}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:4px 4px 0 var(--ink)}
+.btn-sm{padding:7px 18px;font-size:.92rem;box-shadow:3px 3px 0 var(--ink)}
+
+/* ============ Topbar ============ */
+.topbar{
+  position:sticky;top:0;z-index:200;
+  background:var(--cream);
+  border-bottom:var(--border);
+}
+.topbar-inner{display:flex;align-items:center;gap:18px;height:74px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.28rem;line-height:1.1;background:none;border:none;cursor:pointer;padding:4px 6px;border-radius:14px}
+.logo:hover{background:var(--yellow-soft)}
+.logo .mascot{width:46px;height:44px;flex:none}
+.logo small{display:block;font-size:.72rem;font-weight:600;opacity:.75}
+.nav-links{display:flex;gap:8px;margin-inline-start:auto;align-items:center}
+.nav-btn{
+  border:2.5px solid transparent;background:none;cursor:pointer;
+  font-weight:700;font-size:1rem;padding:8px 16px;border-radius:999px;
+  transition:all .15s ease;
+}
+.nav-btn:hover{border-color:var(--ink);background:var(--yellow)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.search-pill{
+  display:flex;align-items:center;gap:10px;cursor:pointer;
+  border:var(--border);border-radius:999px;background:var(--paper);
+  padding:8px 16px;font-weight:600;font-size:.95rem;color:var(--ink);
+  box-shadow:3px 3px 0 var(--ink);transition:transform .14s,box-shadow .14s;
+}
+.search-pill:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.search-pill kbd{
+  font-family:inherit;background:var(--ink);color:var(--cream);
+  border-radius:8px;padding:1px 8px;font-size:.78rem;font-weight:700;
+}
+.progress-chip{
+  display:flex;align-items:center;gap:9px;cursor:pointer;
+  border:var(--border);border-radius:999px;background:var(--yellow);
+  padding:5px 14px 5px 8px;font-weight:800;font-size:.95rem;
+  box-shadow:3px 3px 0 var(--ink);transition:transform .14s,box-shadow .14s;
+}
+.progress-chip:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.ring-wrap{width:30px;height:30px;position:relative}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--ink);stroke-width:4;opacity:.25}
+.ring-val{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset .5s ease}
+.ring-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:800}
+.hamburger{display:none;border:var(--border);background:var(--paper);border-radius:14px;width:46px;height:46px;font-size:1.25rem;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.mobile-menu{
+  display:none;flex-direction:column;gap:8px;padding:14px 24px 20px;
+  border-top:var(--border);background:var(--cream);
+}
+.mobile-menu.open{display:flex}
+.mobile-menu .nav-btn{border:2.5px solid var(--ink);background:var(--paper);text-align:center;box-shadow:3px 3px 0 var(--ink)}
+.mobile-menu .search-pill{justify-content:center}
+
+/* ============ Hero ============ */
+.hero{
+  position:relative;overflow:hidden;
+  padding:60px 0 130px;
+  background-image:radial-gradient(rgba(6,4,20,.08) 1.6px,transparent 1.6px);
+  background-size:24px 24px;
+}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:44px;align-items:center;position:relative}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--yellow);border:var(--border);border-radius:999px;
+  padding:6px 18px;font-weight:700;font-size:.95rem;box-shadow:4px 4px 0 var(--ink);
+  margin-bottom:22px;
+}
+.hero h1{
+  font-size:clamp(2.5rem,5.6vw,4.4rem);
+  line-height:1.22;font-weight:800;margin-bottom:18px;
+}
+.hero h1 .hl{
+  position:relative;display:inline-block;color:var(--red);
+  padding:0 .18em;
+}
+.hero h1 .hl svg{
+  position:absolute;right:0;left:0;bottom:-10px;width:100%;height:16px;
+}
+.hero p.lead{font-size:clamp(1.05rem,1.6vw,1.25rem);font-weight:500;max-width:56ch;margin-bottom:28px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+.hero-stats{display:flex;gap:12px;flex-wrap:wrap}
+.stat-chip{
+  background:var(--paper);border:var(--border);border-radius:18px;
+  padding:10px 20px;text-align:center;box-shadow:4px 4px 0 var(--ink);
+  min-width:104px;
+}
+.stat-chip b{display:block;font-size:1.5rem;line-height:1.1}
+.stat-chip span{font-size:.88rem;font-weight:600;opacity:.8}
+
+/* hero visual */
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center;min-height:420px}
+.blob{
+  position:absolute;width:min(400px,86%);aspect-ratio:1;
+  background:var(--yellow);border:var(--border);border-radius:42% 58% 55% 45% / 48% 42% 58% 52%;
+  box-shadow:var(--shadow-lg);
+  animation:blobmorph 9s ease-in-out infinite;
+}
+.hero-visual .mascot{width:min(300px,68%);position:relative;z-index:2;animation:bob 4.5s ease-in-out infinite}
+.float-chip{
+  position:absolute;z-index:3;
+  display:flex;align-items:center;gap:8px;
+  border:var(--border);border-radius:999px;padding:7px 15px;
+  font-weight:700;font-size:.92rem;background:var(--paper);
+  box-shadow:4px 4px 0 var(--ink);
+  animation:bob 5s ease-in-out infinite;
+  white-space:nowrap;
+}
+.float-chip .id{background:var(--ink);color:var(--cream);border-radius:9px;padding:1px 10px;font-weight:800;font-size:.88rem}
+.fc1{top:6%;right:0;animation-delay:.3s}
+.fc2{top:32%;left:-2%;animation-delay:1.2s}
+.fc3{bottom:20%;right:2%;animation-delay:2s}
+.fc4{bottom:4%;left:8%;animation-delay:.8s}
+.sparkle{position:absolute;z-index:1;animation:twinkle 2.6s ease-in-out infinite}
+.sparkle svg{display:block}
+.sp1{top:10%;left:16%}
+.sp2{top:52%;right:6%;animation-delay:.9s}
+.sp3{bottom:12%;left:30%;animation-delay:1.6s}
+
+/* waves */
+.wave{display:block;width:100%;height:clamp(42px,6vw,84px);margin-bottom:-1px}
+
+/* ============ Dark guide section ============ */
+.section-dark{background:var(--ink);color:var(--cream);position:relative}
+.guide{padding:86px 0 110px}
+.guide .container{position:relative;z-index:2}
+.section-head{max-width:640px;margin-bottom:44px}
+.section-head .eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--red);color:#fff;border:2.5px solid var(--cream);
+  border-radius:999px;padding:4px 16px;font-weight:700;font-size:.9rem;margin-bottom:14px;
+}
+.section-dark .section-head h2{color:var(--cream);font-size:clamp(1.9rem,3.4vw,2.7rem);line-height:1.3;margin-bottom:10px}
+.section-dark .section-head p{color:var(--gray);font-size:1.05rem}
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step-card{
+  background:var(--cream);color:var(--ink);border:3px solid var(--cream);
+  border-radius:26px;padding:26px 24px;position:relative;
+  box-shadow:8px 8px 0 rgba(254,225,173,.28);
+}
+.step-num{
+  position:absolute;top:-24px;inset-inline-start:22px;
+  width:48px;height:48px;border-radius:15px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.35rem;font-weight:800;border:var(--border);
+}
+.step-card:nth-child(1) .step-num{background:var(--red);color:#fff;transform:rotate(-6deg)}
+.step-card:nth-child(2) .step-num{background:var(--yellow);transform:rotate(4deg)}
+.step-card:nth-child(3) .step-num{background:var(--blue);color:#fff;transform:rotate(-3deg)}
+.step-card h3{font-size:1.3rem;margin:16px 0 8px}
+.step-card p{font-size:.98rem;opacity:.92}
+.wisdom{
+  margin-top:46px;background:var(--yellow);border:var(--border);border-radius:26px;
+  padding:24px 28px;display:flex;gap:18px;align-items:center;
+  box-shadow:var(--shadow-lg);color:var(--ink);
+}
+.wisdom .wise-face{
+  flex:none;width:64px;height:64px;border-radius:50%;
+  background:var(--paper);border:var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:2rem;
+}
+.wisdom b{display:block;font-size:1.05rem;margin-bottom:2px}
+.wisdom p{font-size:1rem}
+
+/* ============ Map section ============ */
+.map-section{padding:86px 0 100px;position:relative}
+.map-section .section-head .eyebrow{background:var(--blue);color:#fff;border-color:var(--ink)}
+.map-section .section-head h2{font-size:clamp(1.9rem,3.4vw,2.7rem);line-height:1.3;margin-bottom:10px}
+.map-section .section-head p{font-size:1.05rem;opacity:.85}
+.map-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.map-card{
+  position:relative;text-align:start;cursor:pointer;
+  background:var(--paper);border:var(--border);border-radius:28px;
+  padding:24px 26px;box-shadow:var(--shadow);
+  transition:transform .16s ease,box-shadow .16s ease;
+  display:flex;flex-direction:column;gap:14px;
+  font-family:inherit;color:inherit;
+}
+.map-card:hover{transform:translate(-3px,-3px);box-shadow:var(--shadow-lg)}
+.map-card:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.map-card .row1{display:flex;align-items:center;gap:14px}
+.map-num{
+  font-size:2rem;font-weight:800;line-height:1;opacity:.25;
+  font-variant-numeric:tabular-nums;min-width:44px;
+}
+.map-icon{
+  flex:none;width:58px;height:58px;border-radius:18px;border:var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:1.7rem;
+  transform:rotate(-4deg);transition:transform .2s;
+}
+.map-card:hover .map-icon{transform:rotate(4deg) scale(1.08)}
+.map-card h3{font-size:1.28rem;line-height:1.25}
+.map-card .short{font-size:.9rem;font-weight:600;opacity:.65}
+.map-card p.summary{font-size:.98rem;opacity:.9}
+.level-badge{
+  display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+  border:2.5px solid var(--ink);border-radius:999px;padding:2px 14px;
+  font-size:.85rem;font-weight:700;
+}
+.level-0{background:var(--green-soft)}
+.level-1{background:var(--yellow-soft)}
+.level-2{background:var(--red-soft)}
+.map-events{display:flex;flex-wrap:wrap;gap:7px}
+.ev-chip{
+  border:2.5px solid var(--ink);border-radius:10px;background:var(--cream);
+  font-size:.82rem;font-weight:800;padding:1px 10px;
+  font-variant-numeric:tabular-nums;
+}
+.map-check{
+  position:absolute;top:-16px;inset-inline-end:-14px;
+  width:44px;height:44px;border-radius:50%;
+  background:var(--green);color:#fff;border:var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;font-weight:800;box-shadow:3px 3px 0 var(--ink);
+  transform:rotate(8deg);
+}
+.map-card.completed{background:var(--green-soft)}
+@media (max-width:420px){
+  .map-check{inset-inline-end:-6px;top:-14px;width:40px;height:40px;font-size:1.15rem}
+}
+
+/* ============ Chapter view ============ */
+.chapter-view{padding:44px 0 90px;position:relative;
+  background-image:radial-gradient(rgba(6,4,20,.07) 1.6px,transparent 1.6px);
+  background-size:26px 26px;}
+.crumbs{display:flex;align-items:center;gap:10px;margin-bottom:26px;flex-wrap:wrap}
+.crumbs .crumb-link{background:none;border:none;cursor:pointer;font-weight:700;font-size:1rem;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px}
+.crumbs .crumb-link:hover{background:var(--yellow)}
+.crumbs .sep{opacity:.4}
+.crumbs .crumb-cur{font-weight:700;background:var(--paper);border:2.5px solid var(--ink);border-radius:999px;padding:4px 16px}
+.chapter-hero{margin-bottom:34px}
+.chapter-hero .eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--yellow);border:var(--border);border-radius:999px;padding:4px 16px;font-weight:700;font-size:.9rem;box-shadow:3px 3px 0 var(--ink);margin-bottom:16px}
+.ch-head-row{display:flex;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.ch-big-icon{flex:none;width:86px;height:86px;border-radius:24px;border:var(--border);display:flex;align-items:center;justify-content:center;font-size:2.6rem;box-shadow:var(--shadow);transform:rotate(-3deg);background:var(--paper)}
+.chapter-hero h1{font-size:clamp(1.9rem,4vw,3rem);line-height:1.25}
+.chapter-hero .summary{font-size:1.1rem;font-weight:500;max-width:62ch;margin-top:8px;opacity:.9}
+.chapter-hero .meta-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center}
+.meta-pill{display:inline-flex;align-items:center;gap:6px;border:2.5px solid var(--ink);border-radius:999px;padding:3px 14px;font-weight:700;font-size:.9rem;background:var(--paper)}
+
+/* scene card */
+.scene-card{
+  background:var(--paper);border:var(--border);border-radius:30px;
+  box-shadow:var(--shadow-lg);padding:34px 36px;position:relative;margin-bottom:26px;
+}
+.scene-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.scene-label{display:inline-flex;align-items:center;gap:8px;background:var(--purple);color:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:3px 16px;font-weight:700;font-size:.9rem}
+.scene-count{font-weight:800;font-size:.95rem;background:var(--cream);border:2.5px solid var(--ink);border-radius:999px;padding:3px 16px;font-variant-numeric:tabular-nums}
+.scene-bar{height:14px;border:2.5px solid var(--ink);border-radius:999px;background:var(--cream);overflow:hidden;margin-bottom:28px}
+.scene-bar-fill{height:100%;background:repeating-linear-gradient(45deg,var(--yellow),var(--yellow) 10px,var(--orange) 10px,var(--orange) 20px);border-radius:999px;transition:width .4s ease}
+.speaker{
+  display:flex;align-items:center;gap:16px;margin-bottom:22px;
+  background:var(--yellow-soft);border:2.5px solid var(--ink);border-radius:20px;
+  padding:12px 18px;flex-wrap:wrap;
+}
+.speaker .avatar{
+  flex:none;width:64px;height:64px;border-radius:50%;
+  background:var(--cream);border:var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:2rem;
+}
+.speaker b{font-size:1.1rem;display:block;line-height:1.3}
+.speaker span{font-size:.9rem;font-weight:600;opacity:.75}
+.scene-caption{
+  display:inline-block;background:var(--ink);color:var(--cream);
+  border-radius:12px;padding:2px 14px;font-size:.88rem;font-weight:700;margin-bottom:14px;
+}
+.scene-card h2{font-size:clamp(1.5rem,2.8vw,2.1rem);margin-bottom:18px;line-height:1.3}
+.scene-text p{font-size:1.12rem;font-weight:500;margin-bottom:14px;line-height:1.9}
+.scene-text b{color:var(--red);font-weight:800;background:var(--red-soft);padding:0 8px;border-radius:9px}
+.dialogue{
+  border:2.5px dashed var(--ink);border-radius:20px;background:var(--cream);
+  padding:18px 22px;margin:20px 0;font-size:1.04rem;position:relative;
+}
+.memory-box{
+  background:var(--yellow);border:var(--border);border-radius:20px;
+  padding:15px 20px;font-weight:700;font-size:1.05rem;
+  display:flex;gap:12px;align-items:center;box-shadow:var(--shadow-sm);margin-top:6px;
+}
+.scene-nav{display:flex;align-items:center;gap:14px;margin-top:30px;flex-wrap:wrap}
+.scene-dots{display:flex;gap:8px;margin-inline-start:auto}
+.dot{width:13px;height:13px;border-radius:50%;border:2.5px solid var(--ink);background:var(--cream);cursor:pointer;padding:0;transition:transform .15s}
+.dot.active{background:var(--ink);transform:scale(1.25)}
+
+/* evidence */
+.subsection-head{display:flex;align-items:center;gap:14px;margin:44px 0 22px;flex-wrap:wrap}
+.subsection-head .icon-tile{width:56px;height:56px;border-radius:18px;border:var(--border);display:flex;align-items:center;justify-content:center;font-size:1.6rem;background:var(--yellow);box-shadow:var(--shadow-sm);transform:rotate(-3deg)}
+.subsection-head h2{font-size:clamp(1.5rem,2.8vw,2rem)}
+.subsection-head .sub{font-size:.98rem;opacity:.8;width:100%;margin-top:-8px}
+.evidence-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.event-card{
+  background:var(--paper);border:var(--border);border-radius:24px;
+  padding:22px;box-shadow:var(--shadow);display:flex;gap:16px;align-items:flex-start;
+}
+.event-id{
+  flex:none;min-width:76px;text-align:center;
+  background:var(--ink);color:var(--cream);border-radius:16px;
+  font-weight:800;font-size:1.25rem;padding:8px 10px;line-height:1.25;
+  font-variant-numeric:tabular-nums;border:2.5px solid var(--ink);
+  box-shadow:3px 3px 0 var(--ink);
+}
+.event-info{min-width:0}
+.event-info h3{font-size:1.08rem;line-height:1.35}
+.event-ar{color:#7a6a45;font-weight:600;font-size:.95rem}
+.event-info .channel{
+  display:inline-block;margin:6px 0 8px;font-size:.8rem;font-weight:700;
+  border:2px solid var(--ink);border-radius:999px;padding:0 12px;background:var(--gray-soft);
+}
+.event-info p{font-size:.95rem;margin-bottom:10px}
+.event-meta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.tag{font-size:.78rem;font-weight:600;border:2px solid var(--ink);border-radius:10px;padding:1px 10px;background:var(--cream)}
+.tag-prio{font-weight:800}
+.prio-الأشهر{background:var(--red-soft)}
+.prio-مهم{background:var(--yellow-soft)}
+.prio-استكمال{background:var(--gray-soft)}
+.event-note{
+  border:2px solid var(--ink);border-radius:14px;padding:8px 14px;
+  font-size:.92rem;margin-top:8px;font-weight:600;
+}
+.note-memory{background:var(--green-soft)}
+.note-caution{background:var(--orange-soft)}
+
+/* quiz */
+.quiz-card{
+  background:var(--ink);color:var(--cream);border:var(--border);border-radius:28px;
+  padding:30px 32px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden;
+}
+.quiz-card::before{
+  content:"";position:absolute;width:220px;height:220px;border-radius:50%;
+  background:rgba(254,225,173,.08);top:-90px;inset-inline-end:-70px;
+}
+.quiz-head{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.quiz-head .icon-tile{width:52px;height:52px;border-radius:16px;border:2.5px solid var(--cream);display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:var(--red);transform:rotate(-4deg)}
+.quiz-head h2{font-size:1.4rem;color:var(--cream)}
+.quiz-q{font-size:1.15rem;font-weight:700;margin-bottom:20px;position:relative}
+.answers{display:grid;gap:12px;position:relative}
+.answer-btn{
+  display:flex;align-items:center;gap:14px;text-align:start;width:100%;
+  background:var(--cream);color:var(--ink);border:2.5px solid var(--cream);
+  border-radius:16px;padding:12px 16px;font-weight:600;font-size:1rem;cursor:pointer;
+  transition:transform .13s,box-shadow .13s,background .13s;box-shadow:4px 4px 0 rgba(254,225,173,.25);
+}
+.answer-btn:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:6px 6px 0 rgba(254,225,173,.35)}
+.answer-btn:disabled{cursor:default;opacity:.75}
+.answer-btn .letter{
+  flex:none;width:34px;height:34px;border-radius:11px;border:2.5px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;font-weight:800;
+  background:var(--yellow);font-size:1rem;
+}
+.answer-btn.correct{background:var(--green);color:#fff;border-color:#fff}
+.answer-btn.correct .letter{background:#fff;color:var(--green);border-color:#fff}
+.answer-btn.wrong{background:var(--red);color:#fff;border-color:#fff;animation:shake .4s}
+.answer-btn.wrong .letter{background:#fff;color:var(--red);border-color:#fff}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.answer-feedback{
+  display:none;margin-top:18px;border:2.5px dashed var(--cream);border-radius:16px;
+  padding:14px 18px;font-size:1rem;background:rgba(254,225,173,.08);
+}
+.answer-feedback.show{display:block}
+.quiz-actions{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;position:relative}
+
+/* chapter nav footer */
+.chapter-nav{display:flex;gap:14px;margin-top:44px;flex-wrap:wrap;align-items:center}
+.chapter-nav .spacer{flex:1}
+
+/* ============ Library ============ */
+.library-section{padding:86px 0 100px;position:relative;background:var(--paper);border-top:var(--border)}
+.library-section .section-head .eyebrow{background:var(--orange);color:#fff}
+.library-section .section-head h2{font-size:clamp(1.9rem,3.4vw,2.7rem);margin-bottom:10px}
+.library-section .section-head p{font-size:1.05rem;opacity:.85}
+.lib-toolbar{display:flex;flex-direction:column;gap:16px;margin-bottom:30px}
+.lib-search{
+  display:flex;align-items:center;gap:12px;background:var(--cream);
+  border:var(--border);border-radius:999px;padding:10px 22px;box-shadow:var(--shadow-sm);
+}
+.lib-search input{
+  flex:1;background:none;border:none;outline:none;font-family:inherit;
+  font-size:1.05rem;font-weight:600;color:var(--ink);min-width:0;
+}
+.lib-search .icon{font-size:1.1rem;opacity:.7}
+.pills-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.pills-label{font-weight:800;font-size:.95rem;opacity:.7;margin-inline-end:4px}
+.pill{
+  border:2.5px solid var(--ink);border-radius:999px;background:var(--cream);
+  padding:5px 18px;font-weight:700;font-size:.93rem;cursor:pointer;
+  transition:all .13s;box-shadow:3px 3px 0 var(--ink);
+}
+.pill:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.pill.active{background:var(--ink);color:var(--cream);box-shadow:none;transform:translate(2px,2px)}
+.lib-count{font-weight:700;font-size:.98rem;opacity:.75;margin-bottom:20px}
+.lib-count b{color:var(--red)}
+.flip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.flip-card{perspective:1400px;cursor:pointer;min-height:330px}
+.flip-inner{
+  position:relative;width:100%;height:100%;min-height:330px;
+  transform-style:preserve-3d;transition:transform .65s cubic-bezier(.4,.1,.2,1);
+}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border:var(--border);border-radius:26px;padding:22px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:10px;
+}
+.flip-front{background:var(--cream)}
+.flip-front .top-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.flip-front .event-id{font-size:1.35rem;min-width:88px}
+.flip-front h3{font-size:1.1rem;line-height:1.3}
+.flip-front .ar{font-weight:600;opacity:.7;font-size:.95rem}
+.flip-front .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.chan-chip{font-size:.78rem;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:0 12px}
+.chan-security{background:var(--blue);color:#fff}
+.chan-sysmon{background:var(--orange);color:#fff}
+.chan-powershell{background:var(--purple);color:#fff}
+.chan-system{background:var(--yellow)}
+.flip-hint{
+  margin-top:auto;display:flex;align-items:center;gap:8px;
+  font-size:.85rem;font-weight:700;opacity:.6;
+}
+.flip-hint .circle{
+  width:26px;height:26px;border-radius:50%;border:2.5px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;font-size:.8rem;background:var(--yellow);
+}
+.flip-back{background:var(--ink);color:var(--cream);transform:rotateY(180deg);overflow-y:auto;gap:8px}
+.flip-back h4{font-size:.95rem;color:var(--yellow);line-height:1.5}
+.flip-back .back-label{font-size:.78rem;font-weight:800;color:var(--gray);display:block;margin-bottom:-4px}
+.flip-back .back-fields{font-size:.82rem;border:2px dashed rgba(254,225,173,.5);border-radius:12px;padding:7px 12px}
+.flip-back .event-note{font-size:.85rem}
+.flip-back .note-memory{background:rgba(46,158,91,.25)}
+.flip-back .note-caution{background:rgba(168,54,13,.4)}
+.flip-back .open-chapter{
+  margin-top:auto;align-self:flex-start;background:var(--yellow);color:var(--ink);
+  border:2.5px solid var(--cream);border-radius:999px;padding:5px 16px;font-weight:700;
+  font-size:.85rem;cursor:pointer;transition:transform .13s;
+}
+.flip-back .open-chapter:hover{transform:translate(-2px,-2px)}
+.empty-state{
+  border:2.5px dashed var(--ink);border-radius:24px;padding:44px 24px;text-align:center;
+  font-size:1.05rem;font-weight:600;opacity:.75;
+}
+
+/* ============ Footer ============ */
+footer{background:var(--ink);color:var(--cream);border-top:var(--border);padding:64px 0 34px;position:relative}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.foot-brand{display:flex;align-items:center;gap:14px;margin-bottom:16px;font-size:1.3rem;font-weight:800}
+.foot-brand .mascot{width:52px;height:50px}
+footer p.tagline{color:var(--gray);font-size:1rem;margin-bottom:8px}
+footer .foot-head{font-size:1.05rem;font-weight:800;color:var(--yellow);margin-bottom:14px}
+.foot-links{display:flex;flex-direction:column;gap:9px}
+.foot-links a,.foot-links button{
+  color:var(--cream);text-decoration:none;font-weight:600;font-size:.97rem;
+  background:none;border:none;cursor:pointer;text-align:start;padding:0;
+  transition:color .13s;font-family:inherit;
+}
+.foot-links a:hover,.foot-links button:hover{color:var(--yellow)}
+.copyright{border-top:2px dashed rgba(254,225,173,.35);padding-top:22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--gray);font-size:.9rem;font-weight:600}
+
+/* ============ Search modal ============ */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(6,4,20,.72);z-index:500;
+  display:flex;align-items:flex-start;justify-content:center;padding:9vh 20px 20px;
+  opacity:0;pointer-events:none;transition:opacity .2s ease;
+}
+.modal-overlay.open{opacity:1;pointer-events:auto}
+.modal{
+  width:min(680px,100%);background:var(--cream);border:var(--border);
+  border-radius:26px;box-shadow:var(--shadow-lg);overflow:hidden;
+  transform:translateY(-14px) scale(.97);transition:transform .22s ease;
+}
+.modal-overlay.open .modal{transform:none}
+.modal-search{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:var(--border);background:var(--paper)}
+.modal-search input{flex:1;background:none;border:none;outline:none;font-family:inherit;font-size:1.15rem;font-weight:700;color:var(--ink);min-width:0}
+.modal-search .go{border:none;background:var(--ink);color:var(--cream);border-radius:12px;padding:7px 18px;font-weight:800;cursor:pointer;font-family:inherit}
+.modal-results{max-height:56vh;overflow-y:auto;padding:14px}
+.result-item{
+  display:flex;gap:14px;align-items:center;width:100%;text-align:start;
+  background:none;border:2.5px solid transparent;border-radius:18px;
+  padding:10px 14px;cursor:pointer;transition:all .12s;font-family:inherit;color:inherit;
+}
+.result-item:hover{background:var(--paper);border-color:var(--ink)}
+.result-item .event-id{font-size:1rem;min-width:74px}
+.result-item h4{font-size:1rem;line-height:1.3}
+.result-item p{font-size:.85rem;opacity:.7;font-weight:600}
+.result-empty{padding:30px;text-align:center;font-weight:700;opacity:.7}
+
+/* ============ Toast ============ */
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translate(-50%,140%);
+  background:var(--ink);color:var(--cream);border:2.5px solid var(--cream);
+  border-radius:999px;padding:11px 26px;font-weight:700;font-size:.98rem;
+  z-index:600;transition:transform .35s cubic-bezier(.2,.9,.3,1.2);
+  box-shadow:0 10px 30px rgba(0,0,0,.35);white-space:nowrap;max-width:92vw;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.toast.show{transform:translate(-50%,0)}
+
+/* ============ Animations ============ */
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+@keyframes blobmorph{
+  0%,100%{border-radius:42% 58% 55% 45% / 48% 42% 58% 52%;transform:rotate(0deg)}
+  50%{border-radius:56% 44% 42% 58% / 44% 56% 44% 56%;transform:rotate(3deg)}
+}
+@keyframes twinkle{0%,100%{transform:scale(.7);opacity:.5}50%{transform:scale(1.15);opacity:1}}
+@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(16deg)}75%{transform:rotate(-14deg)}}
+.mascot-arm{transform-origin:102px 80px;animation:wave 2.1s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+
+/* ============ Responsive ============ */
+@media (max-width:1020px){
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-visual{min-height:340px}
+  .steps-grid{grid-template-columns:1fr;gap:34px;max-width:560px;margin-inline:auto}
+  .evidence-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:30px}
+}
+@media (max-width:860px){
+  .nav-links{display:none}
+  .hamburger{display:block}
+  .map-grid{grid-template-columns:1fr}
+  .topbar-inner{height:66px;gap:8px}
+  .logo{font-size:1.02rem;gap:8px}
+  .logo .mascot{width:38px;height:36px}
+  .logo small{display:none}
+  .top-actions{gap:8px;min-width:0}
+  .top-actions .search-pill{display:none}
+}
+@media (max-width:640px){
+  .hero{padding:40px 0 110px}
+  .hero-ctas .btn{flex:1 1 auto;justify-content:center}
+  .logo span{font-size:.95rem}
+  .progress-chip{padding:5px 8px}
+  #progressPct{display:none}
+  .scene-card{padding:24px 20px;border-radius:24px}
+  .speaker{padding:10px 14px;gap:12px}
+  .speaker .avatar{width:52px;height:52px;font-size:1.6rem}
+  .event-card{flex-direction:row;flex-wrap:wrap}
+  .flip-face{padding:18px}
+  .flip-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .chapter-nav{flex-direction:column;align-items:stretch}
+  .chapter-nav .btn{width:100%;justify-content:center}
+  .chapter-nav .spacer{display:none}
+  .fc2{left:-6px}
+  .fc3{right:-4px}
+  .hero-stats{gap:8px}
+  .stat-chip{min-width:88px;padding:8px 14px}
+  .quiz-card{padding:22px 18px}
+  .crumbs .crumb-cur{font-size:.9rem}
+}
+@media (max-width:400px){
+  .float-chip{font-size:.8rem;padding:5px 12px}
+  .search-pill .sp-txt{display:none}
+}
+
+
+/* ============ Egyptian Arabic narration / TTS ============ */
+.speak-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:2.5px solid var(--ink);border-radius:999px;padding:8px 16px;
+  background:var(--yellow);color:var(--ink);font:700 .94rem/1.35 var(--font);
+  cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .14s,box-shadow .14s,background .14s;
+}
+.speak-btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink);background:var(--yellow-soft)}
+.speak-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.audio-action-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.event-audio-btn{margin-top:12px;padding:6px 13px;font-size:.86rem}
+.flip-face .event-audio-btn{margin-top:12px}
+.audio-dock{
+  position:fixed;right:18px;bottom:18px;z-index:450;width:min(390px,calc(100vw - 28px));
+  display:none;background:var(--ink);color:var(--cream);border:2.5px solid var(--cream);
+  border-radius:22px;padding:14px 16px;box-shadow:0 10px 35px rgba(0,0,0,.35);
+}
+.audio-dock.visible{display:block;animation:audioDockIn .22s ease-out}
+@keyframes audioDockIn{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
+.audio-dock-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.audio-dock-title{font-weight:800;font-size:1rem}
+.audio-status{font-size:.78rem;font-weight:700;color:var(--yellow);margin-top:2px}
+.audio-minimize{width:32px;height:32px;flex:none;border:2px solid var(--cream);border-radius:10px;background:transparent;color:var(--cream);font-size:1.15rem;font-weight:800;cursor:pointer}
+.audio-current{font-size:.9rem;font-weight:600;line-height:1.45;margin:10px 0 12px;color:#fff;max-height:2.8em;overflow:hidden}
+.audio-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.audio-control-btn{border:2px solid var(--cream);border-radius:999px;padding:7px 12px;background:var(--yellow);color:var(--ink);font:800 .88rem var(--font);cursor:pointer}
+.audio-control-btn.secondary{background:transparent;color:var(--cream)}
+.audio-control-btn:disabled{opacity:.4;cursor:not-allowed}
+.audio-rate-label{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;margin-inline-start:auto}
+.audio-rate-label select{font:700 .84rem var(--font);border:1.5px solid var(--cream);border-radius:9px;padding:5px;background:var(--paper);color:var(--ink)}
+.audio-hint{font-size:.72rem;line-height:1.45;color:#d8d5d5;margin-top:10px}
+.audio-dock.collapsed{width:auto;min-width:220px;padding:10px 13px}
+.audio-dock.collapsed .audio-current,.audio-dock.collapsed .audio-controls,.audio-dock.collapsed .audio-hint{display:none}
+@media(max-width:640px){
+  .audio-dock{right:10px;bottom:10px;width:calc(100vw - 20px);padding:12px 13px}
+  .audio-dock.collapsed{width:auto;min-width:205px}
+  .audio-rate-label{margin-inline-start:0}
+  .scene-nav .speak-btn{width:100%}
+}
+
+</style>
+</head>
+<body>
+
+<!-- ================= Topbar ================= -->
+<header class="topbar">
+  <div class="container topbar-inner">
+    <button class="logo" id="logoBtn" aria-label="الصفحة الرئيسية">
+      <svg class="mascot" viewBox="0 0 150 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="12" y="14" width="100" height="100" rx="26" fill="#060414"/>
+        <rect x="6" y="8" width="100" height="100" rx="26" fill="#2927CE" stroke="#060414" stroke-width="5"/>
+        <line x1="56" y1="12" x2="56" y2="104" stroke="#060414" stroke-width="4.5"/>
+        <line x1="10" y1="58" x2="102" y2="58" stroke="#060414" stroke-width="4.5"/>
+        <circle cx="32" cy="36" r="7.5" fill="#FEE1AD"/><circle cx="35" cy="37.5" r="3.4" fill="#060414"/>
+        <circle cx="79" cy="36" r="7.5" fill="#FEE1AD"/><circle cx="76" cy="37.5" r="3.4" fill="#060414"/>
+        <ellipse cx="21" cy="51" rx="4.2" ry="3" fill="#E32500" opacity=".55"/>
+        <ellipse cx="90" cy="51" rx="4.2" ry="3" fill="#E32500" opacity=".55"/>
+        <path d="M32 84 Q56 97 80 84" stroke="#FEE1AD" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+        <g class="mascot-arm">
+          <path d="M106 86 Q122 82 126 68" stroke="#060414" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <circle cx="128" cy="58" r="12" fill="#FEE1AD" stroke="#060414" stroke-width="4.5"/>
+          <path d="M124 46 l-3 -8 M129 45 l0 -8 M134 47 l5 -7" stroke="#060414" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <span>مدينة Windows العجيبة<small>حكايات الأحداث • SOC L1</small></span>
+    </button>
+    <nav class="nav-links">
+      <button class="nav-btn" data-goto="home">الرئيسية</button>
+      <button class="nav-btn" data-goto="map">المغامرات</button>
+      <button class="nav-btn" data-goto="library">مكتبة الأحداث</button>
+    </nav>
+    <div class="top-actions">
+      <button class="search-pill" id="openSearchBtn" title="ابحث في الأحداث">
+        <span aria-hidden="true">🔍</span><span class="sp-txt">ابحث…</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="progress-chip" id="progressChip" title="تقدمك في المغامرات">
+        <span class="ring-wrap">
+          <svg width="30" height="30" viewBox="0 0 30 30">
+            <circle class="ring-bg" cx="15" cy="15" r="12"></circle>
+            <circle class="ring-val" id="ringVal" cx="15" cy="15" r="12" stroke-dasharray="75.4" stroke-dashoffset="75.4"></circle>
+          </svg>
+          <span class="ring-txt" id="progressPctTxt">0%</span>
+        </span>
+        <span id="progressPct">تقدمك 0%</span>
+      </button>
+      <button class="hamburger" id="hamburgerBtn" aria-label="القائمة">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="nav-btn" data-goto="home">🏠 الرئيسية</button>
+    <button class="nav-btn" data-goto="map">🗺️ خريطة المغامرات</button>
+    <button class="nav-btn" data-goto="library">📚 مكتبة الأحداث</button>
+    <button class="search-pill" id="openSearchBtnM">🔍 ابحث في الأحداث…</button>
+  </div>
+</header>
+
+<!-- ================= View: Home ================= -->
+<main id="view-home">
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="hero-badge">✦ مغامرة تعليمية تفاعلية • SOC L1</span>
+        <h1>مدينة
+          <span class="hl">Windows<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10 Q 55 2 105 7 T 197 6" fill="none" stroke="#FAAC0A" stroke-width="7" stroke-linecap="round"/></svg></span>
+          العجيبة</h1>
+        <p class="lead">في هذه المدينة، كل نافذة تحكي حكاية، وكل حارس يكتب ما يراه في دفتر الأحداث. ساعد أبطالنا على فهم ما حدث، وتعلّم أشهر Event IDs من غير حفظ جاف.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-primary" id="startJourney">🚀 ابدأ أول مغامرة</button>
+          <button class="btn btn-yellow" id="exploreMap">🗺️ خريطة المغامرات</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-chip"><b>10</b><span>مغامرات مترابطة</span></div>
+          <div class="stat-chip"><b>55</b><span>حدثاً مهماً</span></div>
+          <div class="stat-chip"><b>24</b><span>مشهد حكاية</span></div>
+          <div class="stat-chip"><b>10</b><span>تحدي محقق</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="blob"></div>
+        <span class="sparkle sp1"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 0 L14.6 9.4 L24 12 L14.6 14.6 L12 24 L9.4 14.6 L0 12 L9.4 9.4 Z" fill="#E32500"/></svg></span>
+        <span class="sparkle sp2"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 0 L14.6 9.4 L24 12 L14.6 14.6 L12 24 L9.4 14.6 L0 12 L9.4 9.4 Z" fill="#FAAC0A"/></svg></span>
+        <span class="sparkle sp3"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 0 L14.6 9.4 L24 12 L14.6 14.6 L12 24 L9.4 14.6 L0 12 L9.4 9.4 Z" fill="#2927CE"/></svg></span>
+        <svg class="mascot" viewBox="0 0 150 132" xmlns="http://www.w3.org/2000/svg">
+          <rect x="12" y="14" width="100" height="100" rx="26" fill="#060414"/>
+          <rect x="6" y="8" width="100" height="100" rx="26" fill="#2927CE" stroke="#060414" stroke-width="5"/>
+          <line x1="56" y1="12" x2="56" y2="104" stroke="#060414" stroke-width="4.5"/>
+          <line x1="10" y1="58" x2="102" y2="58" stroke="#060414" stroke-width="4.5"/>
+          <circle cx="32" cy="36" r="7.5" fill="#FEE1AD"/><circle cx="35" cy="37.5" r="3.4" fill="#060414"/>
+          <circle cx="79" cy="36" r="7.5" fill="#FEE1AD"/><circle cx="76" cy="37.5" r="3.4" fill="#060414"/>
+          <ellipse cx="21" cy="51" rx="4.2" ry="3" fill="#E32500" opacity=".55"/>
+          <ellipse cx="90" cy="51" rx="4.2" ry="3" fill="#E32500" opacity=".55"/>
+          <path d="M32 84 Q56 97 80 84" stroke="#FEE1AD" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+          <g class="mascot-arm">
+            <path d="M106 86 Q122 82 126 68" stroke="#060414" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <circle cx="128" cy="58" r="12" fill="#FEE1AD" stroke="#060414" stroke-width="4.5"/>
+            <path d="M124 46 l-3 -8 M129 45 l0 -8 M134 47 l5 -7" stroke="#060414" stroke-width="4" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <div class="float-chip fc1"><span class="id">4624</span> دخول ناجح ✓</div>
+        <div class="float-chip fc2"><span class="id">4625</span> محاولة فاشلة</div>
+        <div class="float-chip fc3"><span class="id">4688</span> عملية جديدة</div>
+        <div class="float-chip fc4"><span class="id">1102</span> السجل مُسح!</div>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 42 C180 78 400 6 640 30 C880 54 1120 12 1280 34 C1360 44 1420 40 1440 37 L1440 84 L0 84 Z" fill="#060414"/></svg>
+  </section>
+
+  <section class="section-dark guide">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">🧭 دليل الرحلة</span>
+        <h2>كيف تتعلم في مدينة Windows؟</h2>
+        <p>ثلاث خطوات بسيطة تحوّل كل حدث تقني إلى حكاية لا تُنسى.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <h3>📖 اقرأ الحكاية</h3>
+          <p>كل حدث في المدينة له قصة: أحمد والحارس واللص وفِطين المحقق. الحكاية تثبّت الرقم في ذاكرتك من غير حفظ جاف.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <h3>🔎 افهم الدليل</h3>
+          <p>بعد كل قصة يفتح «دفتر الحارس»: المعنى التقني، أهم الحقول، ومفتاح الحفظ، وتحذير المحقق من الاستنتاج المتسرع.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <h3>🧪 اختبر نفسك</h3>
+          <p>في نهاية كل مغامرة سؤال «دورك كمحقق SOC L1». أجب صحيحاً لتكتمل المغامرة ويُحفظ تقدمك تلقائياً في جهازك.</p>
+        </div>
+      </div>
+      <div class="wisdom">
+        <div class="wise-face">🦉</div>
+        <div>
+          <b>تذكرة الحكيم</b>
+          <p>لا تحفظ الرقم وحده؛ تذكر ماذا رأى الحارس، وماذا يعني ذلك للمحقق.</p>
+        </div>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46 C220 10 420 74 660 48 C900 22 1140 70 1300 40 C1370 28 1410 34 1440 40 L1440 84 L0 84 Z" fill="#FEE1AD"/></svg>
+  </section>
+
+  <section class="map-section" id="mapAnchor">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">🗺️ دليلك في المملكة</span>
+        <h2>خريطة المغامرات</h2>
+        <p>اختر باباً من أبواب المدينة بترتيبها المتسلسل، واكتشف الأحداث التي يسجلها الحراس. أكمل التحدي في نهاية كل مغامرة لتضيء علامة ✓.</p>
+      </div>
+      <div class="map-grid" id="mapGrid"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= View: Chapter ================= -->
+<main id="view-chapter" hidden>
+  <div class="chapter-view">
+    <div class="container">
+      <nav class="crumbs">
+        <button class="crumb-link" data-goto="map">← خريطة المدينة</button>
+        <span class="sep">/</span>
+        <span class="crumb-cur" id="crumbCur">—</span>
+      </nav>
+
+      <header class="chapter-hero">
+        <span class="eyebrow" id="chEyebrow">—</span>
+        <div class="ch-head-row">
+          <div class="ch-big-icon" id="chIcon">🚪</div>
+          <div>
+            <h1 id="chTitle">—</h1>
+            <p class="summary" id="chSummary">—</p>
+          </div>
+        </div>
+        <div class="meta-row">
+          <span class="meta-pill" id="chLevel">—</span>
+          <span class="meta-pill" id="chEventsCount">—</span>
+          <span class="meta-pill" id="chScenesCount">—</span>
+          <span class="meta-pill" id="chDoneFlag" hidden>✓ مكتملة</span>
+        </div>
+        <div class="audio-action-row">
+          <button class="speak-btn" id="playChapterAudio" type="button">🔊 اسمع المغامرة كاملة بالمصري</button>
+        </div>
+      </header>
+
+      <section class="scene-card">
+        <div class="scene-top">
+          <span class="scene-label" id="sceneLabel">—</span>
+          <span class="scene-count" id="sceneCount">01 / 01</span>
+        </div>
+        <div class="scene-bar"><div class="scene-bar-fill" id="sceneBarFill"></div></div>
+        <div class="speaker">
+          <div class="avatar" id="speakerAvatar">🦊</div>
+          <div><b id="speakerName">—</b><span id="speakerRole">—</span></div>
+        </div>
+        <span class="scene-caption" id="sceneCaption">—</span>
+        <h2 id="sceneTitle">—</h2>
+        <div class="scene-text" id="sceneText"></div>
+        <div class="dialogue" id="dialogueText">—</div>
+        <div class="memory-box"><span style="font-size:1.4rem" aria-hidden="true">🧠</span><span id="memoryText">—</span></div>
+        <div class="audio-action-row">
+          <button class="speak-btn" id="playSceneAudio" type="button">🔊 اسمع الحكاية دي بالمصري</button>
+        </div>
+        <div class="scene-nav">
+          <button class="btn" id="prevScene">→ المشهد السابق</button>
+          <button class="btn btn-primary" id="nextScene">المشهد التالي ←</button>
+          <div class="scene-dots" id="sceneDots"></div>
+        </div>
+      </section>
+
+      <div class="subsection-head" id="evidenceHead">
+        <div class="icon-tile">📔</div>
+        <h2>دفتر الحارس</h2>
+        <span class="meta-pill" id="evidenceCount">—</span>
+        <p class="sub">هنا تتحول الحكاية إلى سجل Windows حقيقي.</p>
+      </div>
+      <div class="evidence-grid" id="evidenceGrid"></div>
+
+      <div class="subsection-head">
+        <div class="icon-tile">🧪</div>
+        <h2>دورك كمحقق SOC L1</h2>
+        <p class="sub">فكر مثل المحقق: لا تحكم على الحدث وحده، بل ابحث عن السياق والارتباط.</p>
+      </div>
+      <section class="quiz-card" id="quizCard"></section>
+
+      <div class="chapter-nav">
+        <button class="btn" id="prevChapter">→ المغامرة السابقة</button>
+        <div class="spacer"></div>
+        <button class="btn btn-green" id="nextChapter">المغامرة التالية ←</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ================= View: Library ================= -->
+<main id="view-library" hidden>
+  <section class="library-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">📚 مكتبة الأحداث</span>
+        <h2>كل الأدلة في مكان واحد</h2>
+        <p>55 حدثاً من دفاتر المدينة: ابحث برقم الحدث أو اسمه، صفِّ حسب الدفتر والأهمية، واضغط أي بطاقة لقلبها ورؤية الدليل كاملاً.</p>
+      </div>
+      <div class="lib-toolbar">
+        <div class="lib-search">
+          <span class="icon" aria-hidden="true">🔍</span>
+          <input id="libSearch" type="search" placeholder="ابحث برقم الحدث أو اسمه… مثل 4624 أو Logon أو Sysmon" aria-label="ابحث في الأحداث">
+        </div>
+        <div class="pills-row" id="channelPills">
+          <span class="pills-label">الدفتر:</span>
+          <button class="pill active" data-chan="all">الكل</button>
+          <button class="pill" data-chan="security">Security</button>
+          <button class="pill" data-chan="sysmon">Sysmon</button>
+          <button class="pill" data-chan="powershell">PowerShell</button>
+          <button class="pill" data-chan="system">System</button>
+        </div>
+        <div class="pills-row" id="priorityPills">
+          <span class="pills-label">الأهمية:</span>
+          <button class="pill active" data-prio="all">الكل</button>
+          <button class="pill" data-prio="الأشهر">⭐ الأشهر</button>
+          <button class="pill" data-prio="مهم">مهم</button>
+          <button class="pill" data-prio="استكمال">استكمال</button>
+        </div>
+      </div>
+      <p class="lib-count" id="libCount"></p>
+      <div class="flip-grid" id="libraryGrid"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= Footer ================= -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg class="mascot" viewBox="0 0 150 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="12" y="14" width="100" height="100" rx="26" fill="#FEE1AD"/>
+            <rect x="6" y="8" width="100" height="100" rx="26" fill="#2927CE" stroke="#FEE1AD" stroke-width="5"/>
+            <line x1="56" y1="12" x2="56" y2="104" stroke="#FEE1AD" stroke-width="4.5"/>
+            <line x1="10" y1="58" x2="102" y2="58" stroke="#FEE1AD" stroke-width="4.5"/>
+            <circle cx="32" cy="36" r="7.5" fill="#FEE1AD"/><circle cx="35" cy="37.5" r="3.4" fill="#060414"/>
+            <circle cx="79" cy="36" r="7.5" fill="#FEE1AD"/><circle cx="76" cy="37.5" r="3.4" fill="#060414"/>
+            <path d="M32 84 Q56 97 80 84" stroke="#FEE1AD" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+          </svg>
+          مدينة Windows العجيبة
+        </div>
+        <p class="tagline">تعلّم القصة • افهم الدليل • فكّر كمحقق</p>
+        <p class="tagline" style="font-size:.9rem;opacity:.75">حكايات تفاعلية تسهّل حفظ Windows Event IDs ومراجعتها لعملاء SOC والمهتمين بالأمن السيبراني.</p>
+      </div>
+      <div>
+        <div class="foot-head">التنقل</div>
+        <div class="foot-links">
+          <button data-goto="home">🏠 الرئيسية</button>
+          <button data-goto="map">🗺️ خريطة المغامرات</button>
+          <button data-goto="library">📚 مكتبة الأحداث</button>
+          <button id="resetProgress">🔄 إعادة ضبط التقدم</button>
+        </div>
+      </div>
+      <div>
+        <div class="foot-head">المراجع التقنية</div>
+        <div class="foot-links">
+          <a href="https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/basic-audit-logon-events" target="_blank" rel="noopener">Microsoft — Basic Audit Logon Events ↗</a>
+          <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/advanced-audit-policy-configuration" target="_blank" rel="noopener">Microsoft — Advanced Audit Policy ↗</a>
+          <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_logging?view=powershell-5.1" target="_blank" rel="noopener">Microsoft — PowerShell Logging ↗</a>
+          <a href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/sysmon-events" target="_blank" rel="noopener">Microsoft — Sysmon Events ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© مدينة Windows العجيبة — مشروع تعليمي مجاني</span>
+      <span>صُمم بأسلوب مرح ومحبب 💛</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= Search modal ================= -->
+<div class="modal-overlay" id="searchOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="البحث في الأحداث">
+    <div class="modal-search">
+      <span aria-hidden="true">🔍</span>
+      <input id="globalSearchInput" type="search" placeholder="ابحث برقم الحدث أو اسمه… مثل 4624 أو Kerberos" aria-label="بحث">
+      <button class="go" id="searchGoBtn">إلى المكتبة ←</button>
+    </div>
+    <div class="modal-results" id="globalResults"></div>
+  </div>
+</div>
+
+
+<div class="audio-dock" id="audioDock" aria-label="مشغل الحكايات الصوتي">
+  <div class="audio-dock-head">
+    <div>
+      <div class="audio-dock-title">🎙️ راوي مدينة Windows</div>
+      <div class="audio-status" id="audioStatus" aria-live="polite">جاهز للسماع</div>
+    </div>
+    <button class="audio-minimize" id="audioMinimize" type="button" aria-label="تصغير مشغل الصوت">−</button>
+  </div>
+  <div class="audio-current" id="audioCurrent">اضغط «اسمع» بجوار أي حكاية أو حدث لبدء السماع.</div>
+  <div class="audio-controls">
+    <button class="audio-control-btn" id="audioToggle" type="button" disabled>▶ تشغيل</button>
+    <button class="audio-control-btn secondary" id="audioStop" type="button" disabled>■ إيقاف</button>
+    <label class="audio-rate-label">سرعة الصوت
+      <select id="audioRate" aria-label="سرعة الصوت">
+        <option value="0.82" selected>هادية</option>
+        <option value="0.95">طبيعية</option>
+        <option value="1.08">أسرع</option>
+      </select>
+    </label>
+  </div>
+  <p class="audio-hint" id="audioVoiceNote">النطق بالعربية المصرية (ar-EG) عند توفره. الصوت يعتمد على المتصفح والأصوات المثبتة على جهازك.</p>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const EVENTS = {"104":{"name":"The log file was cleared","ar":"مسح ملف سجل أحداث","channel":"System — Microsoft-Windows-Eventlog","meaning":"يشير إلى مسح سجل أحداث؛ اسم السجل الذي تم مسحه يظهر في تفاصيل الحدث.","memory":"دفتر من دفاتر المدينة مُسح.","fields":"Channel/Log Name • Subject • Time","caution":"مختلف عن 1102 الذي يخص Security Audit Log تحديداً.","priority":"مهم"},"1102":{"name":"The audit log was cleared","ar":"مسح سجل Security Audit","channel":"Security","meaning":"تم مسح Security Audit Log.","memory":"شخص مزق دفتر الحارس الأمني.","fields":"Subject • Account • Computer • Time","caution":"مؤشر مهم يحتاج تفسيراً؛ قد يمسحه مسؤول مخول. افحص النسخ المجمعة مركزياً.","priority":"الأشهر"},"4103":{"name":"PowerShell Module Logging","ar":"تسجيل نشاط وحدات PowerShell","channel":"Microsoft-Windows-PowerShell/Operational","meaning":"يسجل تفاصيل تنفيذ أوامر وعمليات Modules عندما يكون Module Logging مفعلاً.","memory":"كاتب الساحر يسجل أسماء الأدوات التي استُخدمت.","fields":"Command/Module details • Runspace • User context بحسب الحدث","caution":"التفاصيل تعتمد على إعداد Module Logging وإصدار PowerShell. في PowerShell 7 قد تكون القناة PowerShellCore/Operational بدلاً من قناة Windows PowerShell.","priority":"مهم"},"4104":{"name":"PowerShell Script Block Logging","ar":"تسجيل محتوى Script Block","channel":"Microsoft-Windows-PowerShell/Operational","meaning":"يسجل نص Script Block الذي عالجه PowerShell عند تفعيل Script Block Logging.","memory":"الكاتب نسخ كلمات تعويذة الساحر في الدفتر.","fields":"ScriptBlock Text • ScriptBlock ID • Path • Message Number عند التقسيم","caution":"لا يثبت أن الأوامر نجحت؛ قد يتجزأ النص إلى عدة أحداث. انتبه لحماية البيانات الحساسة.","priority":"الأشهر"},"4624":{"name":"Successful Logon","ar":"نجاح تسجيل الدخول","channel":"Security","meaning":"حساب سجّل الدخول إلى الجهاز بنجاح. افحص الحساب والجهاز ووقت الحدث ونوع تسجيل الدخول ومصدر الشبكة عند توفره. أشهر Logon Types: 2 تفاعلي، 3 شبكي، 4 Batch، 5 خدمة، 7 فتح قفل، 8 NetworkCleartext، 9 NewCredentials، 10 دخول عن بُعد RDP، 11 بيانات اعتماد مخزنة محلياً. اسم Type 8 لا يعني أن كلمة المرور سافرت على الشبكة كنص صريح.","memory":"الحارس فتح الباب: دخول ناجح.","fields":"Account Name • Logon Type • Logon ID • Source Network Address عند توفره","caution":"النجاح لا يعني أن النشاط آمن؛ قارن المكان والوقت والحساب والسياق.","priority":"الأشهر"},"4625":{"name":"Failed Logon","ar":"فشل تسجيل الدخول","channel":"Security","meaning":"محاولة تسجيل دخول فشلت، مثل اسم غير معروف أو كلمة مرور خاطئة أو سبب آخر موضح في Status وSubStatus.","memory":"المفتاح لم يفتح الباب: محاولة فاشلة.","fields":"Target Account • Logon Type • Status • SubStatus • Source Address","caution":"حدث واحد لا يثبت Brute Force. اجمع التكرار والحسابات وعناوين المصدر.","priority":"الأشهر"},"4634":{"name":"An account was logged off","ar":"انتهاء جلسة تسجيل الدخول","channel":"Security","meaning":"انتهت جلسة تسجيل الدخول. لا يعني بالضرورة أن المستخدم ضغط زر تسجيل الخروج بنفسه.","memory":"انتهت الزيارة وأُغلقت الجلسة.","fields":"Target Account • Logon ID","caution":"قد لا يظهر إذا انطفأ الجهاز أو لم تكتمل عملية Logoff.","priority":"مهم"},"4647":{"name":"User initiated logoff","ar":"المستخدم بدأ تسجيل الخروج","channel":"Security","meaning":"المستخدم بدأ عملية تسجيل الخروج. يختلف عن 4634 الذي يسجل انتهاء الجلسة.","memory":"المستخدم قال: أنا ماشي!","fields":"Subject Account • Logon ID","caution":"اربطه بـ4634 عند تحليل نهاية الجلسة.","priority":"مهم"},"4648":{"name":"A logon was attempted using explicit credentials","ar":"محاولة استخدام بيانات اعتماد صريحة","channel":"Security","meaning":"عملية حاولت استخدام اسم مستخدم وكلمة مرور محددين صراحة، مثل runas أو بعض المهام والخدمات.","memory":"أحمد استعار مفتاحاً باسم شخص آخر.","fields":"Subject • Account Whose Credentials Were Used • Process Name • Target Server","caution":"ليس دليلاً على سرقة كلمة مرور؛ قد يكون استخداماً إدارياً مشروعاً.","priority":"مهم"},"4663":{"name":"An attempt was made to access an object","ar":"محاولة الوصول إلى كائن","channel":"Security","meaning":"تم استخدام حق وصول محدد إلى كائن مثل ملف أو مجلد أو مفتاح Registry إذا كانت SACL والتدقيق المناسب مهيأين.","memory":"أمين المكتبة دوّن أن شخصاً استخدم كتاباً أو ملفاً.","fields":"Object Name • Accesses • Process Name • Subject","caution":"لا يظهر لكل الملفات تلقائياً؛ يتطلب Audit File System وSACL مناسبة.","priority":"استكمال"},"4672":{"name":"Special privileges assigned to new logon","ar":"إسناد صلاحيات خاصة لجلسة جديدة","channel":"Security","meaning":"أُسندت امتيازات حساسة إلى جلسة تسجيل دخول جديدة.","memory":"الحارس أعطى الزائر مفاتيح القصر الحساسة.","fields":"Subject Account • Logon ID • Privilege List","caution":"يظهر كثيراً مع حسابات SYSTEM والمسؤولين؛ لا يثبت وحده حدوث Privilege Escalation.","priority":"الأشهر"},"4673":{"name":"A privileged service was called","ar":"استدعاء خدمة ذات امتيازات","channel":"Security","meaning":"عملية حاولت استخدام خدمة أو عملية تتطلب امتيازاً. افحص الخدمة والامتياز والحساب والسياق.","memory":"شخص طلب من أمين القصر استخدام أداة خاصة.","fields":"Subject • Service • Process Name • Privilege","caution":"قد يكون سلوكاً مشروعاً؛ يحتاج إلى سياق وربط مع أحداث أخرى.","priority":"استكمال"},"4674":{"name":"An operation was attempted on a privileged object","ar":"محاولة تنفيذ عملية على كائن ذي امتيازات","channel":"Security","meaning":"تمت محاولة تنفيذ عملية على كائن يتطلب امتيازات خاصة.","memory":"محاولة فتح الخزنة الملكية.","fields":"Subject • Object Server • Object Type • Object Name • Process","caution":"راجع نتيجة العملية والصلاحيات والسياسة التي سجلت الحدث.","priority":"استكمال"},"4688":{"name":"A new process has been created","ar":"إنشاء عملية جديدة","channel":"Security","meaning":"تم إنشاء Process جديد. قد يحتوي الحدث على مسار العملية وبيانات المنشئ وسطر الأوامر إذا فُعّلت السياسة المناسبة.","memory":"الحارس رأى عربة جديدة خرجت من المصنع.","fields":"New Process Name • Creator Process • Process ID • Command Line عند التفعيل","caution":"Command Line لا يظهر تلقائياً في كل البيئات؛ فعّل Include command line in process creation events.","priority":"الأشهر"},"4689":{"name":"A process has exited","ar":"انتهاء عملية","channel":"Security","meaning":"انتهت عملية كانت تعمل على النظام.","memory":"العربة أنهت رحلتها وعادت.","fields":"Process ID • Process Name • Subject","caution":"يحتاج إلى تفعيل Audit Process Termination؛ لا يشرح وحده لماذا انتهت العملية.","priority":"مهم"},"4697":{"name":"A service was installed in the system","ar":"تثبيت خدمة جديدة","channel":"Security","meaning":"تم تثبيت Windows Service جديدة على النظام.","memory":"إنشاء باب خدمة يعمل حتى عندما لا يكون صاحبه موجوداً.","fields":"Service Name • Service File Name • Service Type • Service Start Type • Account","caution":"تحقق من المسار والتوقيع والحساب والجهة التي ثبّتت الخدمة.","priority":"مهم"},"4698":{"name":"A scheduled task was created","ar":"إنشاء مهمة مجدولة","channel":"Security","meaning":"تم إنشاء Scheduled Task جديدة.","memory":"كتابة موعد سري في تقويم القصر.","fields":"Task Name • Task Content • Subject","caution":"افحص Actions وTriggers والحساب والمسار؛ اسم المهمة قد يكون مضللاً.","priority":"الأشهر"},"4699":{"name":"A scheduled task was deleted","ar":"حذف مهمة مجدولة","channel":"Security","meaning":"تم حذف Scheduled Task.","memory":"محو موعد من التقويم.","fields":"Task Name • Subject","caution":"قد يكون تنظيفاً مشروعاً أو محاولة لإزالة أثر؛ افحص الأحداث السابقة.","priority":"استكمال"},"4700":{"name":"A scheduled task was enabled","ar":"تفعيل مهمة مجدولة","channel":"Security","meaning":"تم تفعيل Scheduled Task كانت معطلة.","memory":"إعادة تشغيل الموعد السري.","fields":"Task Name • Subject","caution":"افحص المهمة وأوامرها والجهة التي فعلتها.","priority":"مهم"},"4701":{"name":"A scheduled task was disabled","ar":"تعطيل مهمة مجدولة","channel":"Security","meaning":"تم تعطيل Scheduled Task.","memory":"إيقاف الموعد.","fields":"Task Name • Subject","caution":"قد يكون إجراءً إدارياً؛ تحقق من سبب التعطيل.","priority":"استكمال"},"4702":{"name":"A scheduled task was updated","ar":"تعديل مهمة مجدولة","channel":"Security","meaning":"تم تحديث Scheduled Task موجودة.","memory":"تغيير موعد أو تعليمات المهمة.","fields":"Task Name • Task Content • Subject","caution":"قارن المحتوى القديم والجديد، خصوصاً Action وTrigger وRun As.","priority":"مهم"},"4719":{"name":"System audit policy was changed","ar":"تغيير سياسة التدقيق الأمني","channel":"Security","meaning":"تم تغيير System Audit Policy. قد يؤثر ذلك في أنواع الأحداث التي ستُسجل لاحقاً.","memory":"شخص غيّر تعليمات الحارس وما يجب أن يكتبه.","fields":"Subject • Category/Subcategory • Change","caution":"راجع التغيير قبل وبعد، ومن نفذه، وهل أوقف تسجيل أحداث مهمة.","priority":"مهم"},"4720":{"name":"A user account was created","ar":"إنشاء حساب مستخدم","channel":"Security","meaning":"تم إنشاء حساب مستخدم جديد محلياً أو في نطاق تسجيل الأحداث.","memory":"ولادة مواطن جديد في المدينة.","fields":"Subject • New Account • Target Domain","caution":"تحقق من صاحب الإنشاء واسم الحساب وسبب الطلب ومكان الإنشاء.","priority":"الأشهر"},"4722":{"name":"A user account was enabled","ar":"تفعيل حساب مستخدم","channel":"Security","meaning":"تم تفعيل حساب كان معطلاً.","memory":"الحارس أعاد تشغيل بطاقة المواطن.","fields":"Subject • Target Account","caution":"اربطه بتذكرة طلب التفعيل وبهوية المنفذ.","priority":"مهم"},"4723":{"name":"An attempt was made to change an account's password","ar":"محاولة تغيير كلمة المرور","channel":"Security","meaning":"محاولة تغيير كلمة مرور الحساب نفسه، وقد تنجح أو تفشل بحسب النتيجة.","memory":"المواطن يحاول تغيير مفتاحه بنفسه.","fields":"Subject • Target Account • Status","caution":"ميّزه عن 4724 الذي يتعلق بمحاولة إعادة تعيين كلمة المرور.","priority":"مهم"},"4724":{"name":"An attempt was made to reset an account's password","ar":"محاولة إعادة تعيين كلمة المرور","channel":"Security","meaning":"محاولة إعادة تعيين كلمة مرور حساب، غالباً بواسطة مسؤول أو جهة مخولة.","memory":"أمين المفاتيح يصنع مفتاحاً جديداً للمواطن.","fields":"Subject • Target Account • Status","caution":"تحقق من هوية المنفذ والتصريح؛ لا تخلطه مع تغيير كلمة المرور بواسطة صاحبها.","priority":"مهم"},"4725":{"name":"A user account was disabled","ar":"تعطيل حساب مستخدم","channel":"Security","meaning":"تم تعطيل حساب مستخدم.","memory":"الحارس أوقف بطاقة الدخول.","fields":"Subject • Target Account","caution":"قد يكون إجراء مغادرة موظف أو احتواء أمني؛ تحقق من الطلب.","priority":"مهم"},"4726":{"name":"A user account was deleted","ar":"حذف حساب مستخدم","channel":"Security","meaning":"تم حذف حساب مستخدم.","memory":"إزالة اسم المواطن من سجل السكان.","fields":"Subject • Target Account","caution":"تحقق من التغيير المعتمد والاحتفاظ بسجلات التدقيق.","priority":"مهم"},"4728":{"name":"A member was added to a security-enabled global group","ar":"إضافة عضو إلى مجموعة Global","channel":"Security","meaning":"إضافة عضو إلى Security-Enabled Global Group.","memory":"إدخال المواطن إلى جماعة أهل المملكة العامة.","fields":"Subject • Member • Target Group","caution":"افحص المجموعة المستهدفة؛ ليست كل المجموعات إدارية.","priority":"مهم"},"4729":{"name":"A member was removed from a security-enabled global group","ar":"إزالة عضو من مجموعة Global","channel":"Security","meaning":"إزالة عضو من Security-Enabled Global Group.","memory":"إخراج المواطن من جماعة Global.","fields":"Subject • Member • Target Group","caution":"قد يكون تغييراً إدارياً مشروعاً أو جزءاً من احتواء.","priority":"استكمال"},"4732":{"name":"A member was added to a security-enabled local group","ar":"إضافة عضو إلى مجموعة Local","channel":"Security","meaning":"إضافة عضو إلى Security-Enabled Local Group.","memory":"المواطن دخل جماعة الحراس المحلية.","fields":"Subject • Member • Target Group","caution":"راقب خصوصاً المجموعات ذات الصلاحيات الحساسة مثل Administrators.","priority":"الأشهر"},"4733":{"name":"A member was removed from a security-enabled local group","ar":"إزالة عضو من مجموعة Local","channel":"Security","meaning":"إزالة عضو من Security-Enabled Local Group.","memory":"المواطن خرج من جماعة الحراس المحلية.","fields":"Subject • Member • Target Group","caution":"تحقق من المجموعة وسبب التغيير.","priority":"استكمال"},"4738":{"name":"A user account was changed","ar":"تعديل حساب مستخدم","channel":"Security","meaning":"تم تعديل خصائص حساب مستخدم. افحص الحقول التي تغيرت قبل وبعد.","memory":"تغيير بيانات بطاقة المواطن.","fields":"Subject • Target Account • Changed Attributes","caution":"الحدث قد يسجل حقولاً غير متغيرة أيضاً؛ اقرأ التفاصيل بعناية.","priority":"مهم"},"4740":{"name":"A user account was locked out","ar":"قفل حساب مستخدم","channel":"Security","meaning":"تم قفل حساب بسبب سياسة Account Lockout بعد محاولات فاشلة أو سبب آخر أدى إلى القفل.","memory":"الحارس وضع قفلاً على الحساب.","fields":"Target Account • Caller Computer Name","caution":"ابحث عن 4625 قبل الحدث، وافحص الجهاز الذي تسبب في المحاولات. قد يكون السبب جهازاً قديماً أو خدمة.","priority":"الأشهر"},"4756":{"name":"A member was added to a security-enabled universal group","ar":"إضافة عضو إلى مجموعة Universal","channel":"Security","meaning":"إضافة عضو إلى Security-Enabled Universal Group.","memory":"عضوية في جماعة تشمل ممالك الدومين.","fields":"Subject • Member • Target Group","caution":"افحص نطاق المجموعة وصلاحياتها.","priority":"استكمال"},"4757":{"name":"A member was removed from a security-enabled universal group","ar":"إزالة عضو من مجموعة Universal","channel":"Security","meaning":"إزالة عضو من Security-Enabled Universal Group.","memory":"إلغاء العضوية العامة.","fields":"Subject • Member • Target Group","caution":"اربط التغيير بسجل التغيير المعتمد.","priority":"استكمال"},"4768":{"name":"A Kerberos authentication ticket (TGT) was requested","ar":"طلب تذكرة Kerberos TGT","channel":"Security — Domain Controller","meaning":"تم طلب Ticket Granting Ticket من خدمة Kerberos على Domain Controller.","memory":"المواطن طلب تذكرة دخول المملكة.","fields":"Account • Client Address • Result Code • Pre-Authentication Type","caution":"حدث طبيعي شائع في الدومين؛ افحص Result Code والنمط والحساب.","priority":"مهم"},"4769":{"name":"A Kerberos service ticket was requested","ar":"طلب تذكرة خدمة Kerberos","channel":"Security — Domain Controller","meaning":"تم طلب Service Ticket للوصول إلى خدمة داخل الدومين.","memory":"بعد دخول المملكة، طلب تصريحاً لغرفة معينة.","fields":"Account • Service Name • Client Address • Ticket Encryption Type","caution":"العدد الكبير أو الخدمات غير المعتادة قد يستحق الفحص، لكنه ليس دليلاً منفرداً على هجوم.","priority":"مهم"},"4771":{"name":"Kerberos pre-authentication failed","ar":"فشل المصادقة المسبقة Kerberos","channel":"Security — Domain Controller","meaning":"فشلت مرحلة Pre-authentication في Kerberos. افحص Failure Code والعميل والحساب.","memory":"الحارس لم يقبل إثبات الهوية قبل إصدار التذكرة.","fields":"Target Account • Client Address • Failure Code","caution":"قد ينتج عن كلمة مرور قديمة أو خطأ إعداد، وليس هجوماً بالضرورة.","priority":"مهم"},"4776":{"name":"The computer attempted to validate the credentials for an account","ar":"التحقق من بيانات اعتماد NTLM","channel":"Security — غالباً Domain Controller","meaning":"الكمبيوتر تحقق من بيانات اعتماد حساب باستخدام NTLM. الحدث يوضح نتيجة التحقق ومصدر/Workstation بحسب الحالة.","memory":"موظف التحقق فحص المفتاح عبر مكتب NTLM.","fields":"Account Name • Workstation • Error Code","caution":"لا تخلطه مع Kerberos؛ تحقق هل البيئة تستخدم NTLM ولماذا.","priority":"مهم"},"5140":{"name":"A network share object was accessed","ar":"الوصول إلى مشاركة شبكية","channel":"Security","meaning":"تم الوصول إلى Network Share. غالباً يسجل أول وصول للمشاركة خلال جلسة.","memory":"المواطن دخل باب مكتبة الملفات.","fields":"Subject • Share Name • Source Address","caution":"لا يثبت أي ملف بعينه تم قراءته أو نسخه.","priority":"مهم"},"5145":{"name":"A network share object was checked to see whether client can be granted desired access","ar":"فحص صلاحية الوصول إلى ملف عبر مشاركة","channel":"Security","meaning":"تم فحص ما إذا كان يمكن منح العميل نوع الوصول المطلوب إلى كائن داخل مشاركة.","memory":"أمين المكتبة يفحص تصريح كتاب محدد.","fields":"Share Name • Relative Target Name • Accesses • Source Address","caution":"هو فحص وصول وليس إثباتاً أن الملف سُرّب؛ يحتاج Detailed File Share auditing.","priority":"مهم"},"S1":{"name":"Process Create","ar":"إنشاء عملية — Sysmon","channel":"Microsoft-Windows-Sysmon/Operational","meaning":"يسجل إنشاء عملية مع معلومات أكثر تفصيلاً مثل Command Line وParent Process وHashes وProcess GUID بحسب الإعداد.","memory":"مصور المملكة التقط صورة مفصلة للعربة الجديدة.","fields":"Image • CommandLine • ParentImage • Hashes • ProcessGuid","caution":"Sysmon Event ID 1 وليس Security 4688؛ التفاصيل تعتمد على إصدار وإعداد Sysmon.","priority":"الأشهر"},"S3":{"name":"Network connection detected","ar":"اتصال شبكي — Sysmon","channel":"Microsoft-Windows-Sysmon/Operational","meaning":"يسجل اتصال شبكة مرتبطاً بعملية، مع عناوين ومنافذ وبروتوكول عند تفعيل الحدث.","memory":"المصور رأى العربة تتصل بمدينة أخرى.","fields":"Image • Source/Destination IP • Ports • Protocol • ProcessGuid","caution":"Network Connect معطل افتراضياً في Sysmon؛ فعّله وانتقِ الفلاتر لتجنب الضجيج.","priority":"مهم"},"S5":{"name":"Process terminated","ar":"انتهاء عملية — Sysmon","channel":"Microsoft-Windows-Sysmon/Operational","meaning":"يسجل انتهاء عملية، ويساعد في استكمال خط الزمن.","memory":"المصور سجل لحظة انتهاء الرحلة.","fields":"Image • ProcessId • ProcessGuid","caution":"لا يشرح وحده سبب الإنهاء.","priority":"مهم"},"S7":{"name":"Image loaded","ar":"تحميل DLL أو Image — Sysmon","channel":"Microsoft-Windows-Sysmon/Operational","meaning":"يسجل تحميل صورة تنفيذية أو DLL داخل عملية عند تفعيل الحدث.","memory":"العربة استدعت قطعة جديدة لتعمل بها.","fields":"Image • ImageLoaded • Hashes • Signed","caution":"قد ينتج حجماً كبيراً من السجلات؛ استخدم فلاتر مناسبة.","priority":"استكمال"},"S8":{"name":"CreateRemoteThread detected","ar":"إنشاء Thread في عملية أخرى — Sysmon","channel":"Microsoft-Windows-Sysmon/Operational","meaning":"يسجل إنشاء Thread داخل عملية أخرى، وهو سلوك قد يرتبط بحقن العمليات.","memory":"شخص أدخل عاملاً خفياً إلى عربة أخرى.","fields":"SourceImage • TargetImage • StartAddress","caution":"مؤشر يستحق الفحص وليس حكماً نهائياً بوجود Injection.","priority":"مهم"},"S10":{"name":"Process accessed another process","ar":"عملية فتحت/وصلت إلى عملية أخرى — Sysmon","channel":"Microsoft-Windows-Sysmon/Operational","meaning":"يسجل محاولة أو وصول عملية إلى عملية أخرى، وقد يفيد في تحليل الوصول إلى الذاكرة.","memory":"عربة حاولت فتح صندوق عربة أخرى.","fields":"SourceImage • TargetImage • GrantedAccess • CallTrace","caution":"قد يكون كثير الضجيج؛ استخدمه بفلترة وتفسير سياقي.","priority":"مهم"},"S11":{"name":"File created","ar":"إنشاء ملف — Sysmon","channel":"Microsoft-Windows-Sysmon/Operational","meaning":"يسجل إنشاء ملف أو استبداله بواسطة عملية.","memory":"المصور سجل صندوقاً جديداً في المدينة.","fields":"Image • TargetFilename • CreationUtcTime","caution":"لا يثبت أن الملف خبيث؛ افحص المسار والـHash والعملية المنشئة.","priority":"مهم"},"S12":{"name":"Registry object added or deleted","ar":"إضافة أو حذف Registry Object — Sysmon","channel":"Microsoft-Windows-Sysmon/Operational","meaning":"يسجل إنشاء أو حذف Registry Key.","memory":"شخص أضاف أو أزال رفاً من خزانة أسرار النظام.","fields":"EventType • TargetObject • Image","caution":"قد يكون مهماً عند فحص Persistence؛ راجع مسار المفتاح والعملية.","priority":"مهم"},"S13":{"name":"Registry value set","ar":"تعديل قيمة Registry — Sysmon","channel":"Microsoft-Windows-Sysmon/Operational","meaning":"يسجل تعيين أو تعديل Registry Value.","memory":"شخص غيّر محتوى درج في الخزانة.","fields":"TargetObject • Details • Image","caution":"اربط المسار بالقيمة والبرنامج الذي عدلها.","priority":"مهم"},"S14":{"name":"Registry object renamed","ar":"إعادة تسمية Registry Object — Sysmon","channel":"Microsoft-Windows-Sysmon/Operational","meaning":"يسجل إعادة تسمية Registry Key.","memory":"تغيير اسم درج في خزانة النظام.","fields":"EventType • TargetObject • NewName • Image","caution":"افحص المفتاح والبرنامج والوقت.","priority":"استكمال"},"S22":{"name":"DNS query","ar":"استعلام DNS — Sysmon","channel":"Microsoft-Windows-Sysmon/Operational","meaning":"يسجل DNS Query صادر عن عملية، سواء نجح الاستعلام أم لا.","memory":"العربة سألت دليل المدينة عن عنوان مكان.","fields":"Image • QueryName • QueryStatus • QueryResults","caution":"DNS Query ليس بالضرورة اتصالاً ناجحاً بالموقع.","priority":"مهم"},"S25":{"name":"Process tampering","ar":"رصد التلاعب بصورة عملية — Sysmon","channel":"Microsoft-Windows-Sysmon/Operational","meaning":"يرصد أنماطاً من التلاعب بصورة العملية مثل Process Hollowing وHerpaderping.","memory":"المصور اكتشف أن شكل العربة لا يطابق ما بداخلها.","fields":"ProcessGuid • Image • Type","caution":"تحقق من تفاصيل التقنية والإصدار والسياق؛ لا تصنف الحدث بمعزل.","priority":"استكمال"},"S4":{"name":"Sysmon service state changed","ar":"تغير حالة خدمة Sysmon","channel":"Microsoft-Windows-Sysmon/Operational","meaning":"يسجل تغير حالة خدمة Sysmon.","memory":"المصور أخبرنا أن كاميرته توقفت أو بدأت.","fields":"State • UtcTime","caution":"راجع الحدث والإعدادات والسبب، خصوصاً عند توقف الرصد.","priority":"مهم"}};
+const CHAPTERS = [{"id":1,"icon":"🚪","title":"باب المملكة السحري","short":"أسرار الدخول والخروج","level":"أساسي جداً","glow":"#72b4ee","events":["4624","4625","4634","4647","4648"],"summary":"من دخل المدينة؟ من فشل؟ ومتى انتهت الزيارة؟","scenes":[{"label":"صباح في المدينة","title":"أحمد والمفتاح الذهبي","speaker":"العم حارس الدفتر","role":"حارس بوابة Windows","avatar":"🧙🏻‍♂️","characters":"🧙🏻‍♂️　👦🏻　🦊","caption":"بوابة مدينة Windows","text":["في صباح مشرق، وصل أحمد إلى بوابة بيته المسمى <b>WIN11-01</b>. رفع مفتاحه الذهبي وقال: «أنا أحمد، أريد الدخول إلى بيتي».","فحص الحارس المفتاح، فوجد أنه صحيح. فتح الباب ورحب بأحمد، ثم أخرج دفتره وكتب الرقم <b>4624</b>. قال: «هذا يعني أن حساباً سجل الدخول بنجاح».","ابتسم أحمد وسأل: «هل معنى ذلك أن كل شيء آمن؟» هز الحارس رأسه: «لا يا بني. أنا أسجل ما حدث، وأنت كمحقق يجب أن تعرف من دخل ومن أين ومتى»."],"dialogue":"4624 هو جرس النجاح: الحساب دخل بالفعل. لكن المحقق لا يكتفي بالجرس؛ يفحص اسم الحساب وLogon Type والجهاز ومصدر الاتصال.","memory":"4624 = الباب فُتح. اسأل: مَن دخل؟ وكيف؟","illustration":"castle"},{"label":"مفتاح لا يناسب القفل","title":"الغريب الذي جرّب مفتاحاً مزيفاً","speaker":"الحارس فِطين","role":"مراقب محاولات الدخول","avatar":"🦊","characters":"🦊　🥷🏻　🔑","caption":"المفتاح الخاطئ","text":["بعد الظهر، اقترب غريب من البوابة وقال: «أنا أحمد، افتح لي». طلب الحارس المفتاح، فأعطاه الغريب مفتاحاً لا يناسب القفل.","جرّب مرة، ثم مرة ثانية. لم يفتح الباب. سجّل الحارس <b>4625</b> بجوار كل محاولة فاشلة. وقال: «هذا فشل تسجيل الدخول، وليس دليلاً وحده على هجوم».","إذا تكررت المحاولات بسرعة، أو جاءت من مصدر غير معتاد، يبدأ المحقق في الشك. أما محاولة واحدة فقد تكون مجرد كلمة مرور كُتبت خطأ."],"dialogue":"4625 = المفتاح لم يفتح. راقب التكرار، والحسابات المستهدفة، وSource IP، وStatus/SubStatus.","memory":"4625 = فشل. كثرة المفاتيح الخاطئة قد تحكي قصة Brute Force.","illustration":"gate"},{"label":"نهاية الزيارة","title":"أحمد يودّع الحارس","speaker":"العم حارس الدفتر","role":"حارس الجلسات","avatar":"🧙🏻‍♂️","characters":"👦🏻　👋　🧙🏻‍♂️","caption":"وقت المغادرة","text":["حل المساء، وقرر أحمد أن يغادر. ضغط على تسجيل الخروج بنفسه، فكتب الحارس أولاً <b>4647</b>: المستخدم بدأ عملية Logoff.","بعد قليل، انتهت جلسته بالفعل، فسجل الحارس <b>4634</b>. تذكر الفرق: 4647 هو بداية الخروج من جهة المستخدم، و4634 هو انتهاء الجلسة.","وفي يوم آخر، احتاج أحمد إلى تشغيل برنامج بحساب إداري مختلف. ظهر <b>4648</b> لأن عملية حاولت استخدام بيانات اعتماد صريحة. قال الحارس: «ليس هذا سرقة بالضرورة؛ افحص مَن استخدم الحساب ولماذا»."],"dialogue":"4647: المستخدم قال «أنا مغادر». 4634: الجلسة انتهت. 4648: برنامج طلب استخدام بيانات اعتماد محددة.","memory":"47 بدأ الخروج، 34 انتهت الجلسة، 48 استُخدم مفتاح صريح.","illustration":"sunset"}],"quiz":{"q":"وجدت 4624 لحساب Ahmed مع Logon Type 10. ما التفسير الأقرب؟","options":["تسجيل دخول ناجح عن بُعد مثل RDP","فشل كلمة المرور","حذف حساب المستخدم"],"correct":0,"why":"Logon Type 10 يعني RemoteInteractive، مثل تسجيل الدخول عبر Remote Desktop. لا تحكم أنه اختراق قبل فحص المصدر والسياق."}},{"id":2,"icon":"🗝️","title":"لص المفاتيح وتاج Kerberos","short":"محاولات الدخول ومصادقة الدومين","level":"أساسي جداً","glow":"#eaa16e","events":["4625","4740","4768","4769","4771","4776"],"summary":"ماذا يحدث عندما يخمّن اللص كلمة المرور؟ وكيف يعمل Kerberos وNTLM؟","scenes":[{"label":"محاولات خلف الأسوار","title":"اللص الذي جرّب ألف مفتاح","speaker":"فِطين الثعلب","role":"محقق البوابة","avatar":"🦊","characters":"🦊　🥷🏻　🔐","caption":"زقاق المحاولات","text":["عاد اللص إلى المدينة، لكنه هذه المرة لم يجرّب مفتاحاً واحداً. جرّب كلمات مرور كثيرة على حساب أحمد. كل محاولة فاشلة تركت أثراً برقم <b>4625</b>.","قال فِطين: «إذا ركز على حساب واحد بمفاتيح كثيرة فقد يكون Brute Force. وإذا جرّب كلمة واحدة على حسابات كثيرة فقد يكون Password Spraying».","بدأت المحاولات تتكرر من جهاز غير مألوف. لم يصدر المحقق حكماً بعد، بل جمع الأحداث حسب الوقت والحساب وعنوان المصدر."],"dialogue":"4625 يروي محاولة فاشلة. النمط والتكرار هما ما يساعداننا على معرفة هل هي أخطاء عادية أم هجوم.","memory":"4625 = محاولة فاشلة. حساب واحد وكلمات كثيرة؟ فكّر في Brute Force.","illustration":"gate"},{"label":"القفل الكبير","title":"الحارس يغلق بطاقة أحمد","speaker":"العم حارس الدفتر","role":"حارس الحسابات","avatar":"🧙🏻‍♂️","characters":"🧙🏻‍♂️　🔒　👦🏻","caption":"قفل الحساب","text":["بعد المحاولات المتكررة، وصلت سياسة الشركة إلى حد القفل. وضع الحارس قفلاً على بطاقة أحمد وسجل <b>4740</b>: تم قفل الحساب.","لم يصرخ الحارس: «هذا اختراق مؤكد!» بل بحث عن Caller Computer Name، ثم رجع إلى أحداث <b>4625</b> التي سبقت القفل.","أحياناً يكون السبب مهاجماً، وأحياناً جهازاً قديماً يحتفظ بكلمة مرور سابقة، أو خدمة تحاول الدخول بكلمة مرور منتهية."],"dialogue":"4740 = الحساب اتقفل. ابحث عن المحاولات التي سبقته والجهاز الذي تسبب فيها.","memory":"4740 = قفل الحساب بعد محاولات أو سبب أدى إلى Lockout.","illustration":"lock"},{"label":"مكتب التذاكر الملكي","title":"تذكرة الدخول إلى مملكة الدومين","speaker":"الوزير كيربروس","role":"مسؤول تذاكر Kerberos","avatar":"🧝🏻","characters":"🧝🏻　🎟️　🏰","caption":"مكتب Kerberos","text":["في القصر، لا يدخل المواطن كل غرفة بمجرد إظهار اسمه. يطلب أولاً تذكرة من الوزير كيربروس. طلب التذكرة الأولى TGT يظهر في الحدث <b>4768</b>.","بعد حصوله على TGT، إذا أراد دخول غرفة الملفات، يطلب تذكرة خدمة Service Ticket. يسجل الحارس ذلك في <b>4769</b>.","لكن إذا فشلت مرحلة التحقق المسبق من Kerberos، قد ترى <b>4771</b>. أما <b>4776</b> فيرتبط بالتحقق من بيانات الاعتماد باستخدام NTLM. لا تخلط بين الطريقتين."],"dialogue":"4768 = طلب TGT. 4769 = طلب تذكرة خدمة. 4771 = فشل Kerberos Pre-authentication. 4776 = تحقق NTLM.","memory":"68 تذكرة دخول، 69 تذكرة خدمة، 71 فشل Kerberos، 76 تحقق NTLM.","illustration":"castle"}],"quiz":{"q":"أي حدث يرتبط بطلب Kerberos Service Ticket؟","options":["4768","4769","4776"],"correct":1,"why":"4769 يسجل طلب Service Ticket. أما 4768 فهو طلب TGT، و4776 يرتبط بالتحقق من بيانات اعتماد NTLM."}},{"id":3,"icon":"👑","title":"مفاتيح الوزير السرية","short":"الصلاحيات والامتيازات الحساسة","level":"مهم","glow":"#d6b36d","events":["4672","4673","4674"],"summary":"من حصل على مفاتيح القصر؟ وهل هذا يعني أنه أصبح مهاجماً؟","scenes":[{"label":"مفاتيح لا يحملها الجميع","title":"الوزير يسلّم أحمد مفاتيح خاصة","speaker":"الوزير الحكيم","role":"مسؤول الامتيازات","avatar":"🧙🏻‍♂️","characters":"🧙🏻‍♂️　👦🏻　🗝️","caption":"قاعة الصلاحيات","text":["في قصر Windows توجد غرف لا يدخلها كل الناس. يحتاج حارس البوابة إلى معرفة من يحمل مفاتيحها الحساسة.","في يوم عمل، دخل مسؤول النظام بحساب إداري. سجل الحارس <b>4672</b> لأن جلسة الدخول حصلت على Special Privileges.","قال أحمد: «إذن 4672 يعني أن المهاجم سرق صلاحيات!» ضحك الوزير: «لا يا بني، قد يكون المسؤول الشرعي أو حساب SYSTEM. اربط الحدث بجلسة الدخول عبر Logon ID وافحص الحساب»."],"dialogue":"4672 = امتيازات خاصة أُسندت إلى جلسة دخول. وجوده وحده لا يثبت Privilege Escalation.","memory":"4672 = مفاتيح خاصة للجلسة. اسأل: هل صاحبها متوقع؟","illustration":"castle"},{"label":"الأدوات الملكية","title":"من استعمل الأداة السرية؟","speaker":"الوزير الحكيم","role":"مراقب العمليات الحساسة","avatar":"🧙🏻‍♂️","characters":"🧙🏻‍♂️　🛠️　🗄️","caption":"خزانة الأدوات","text":["لم يكتف الوزير بمعرفة من يحمل المفاتيح. أراد أن يعرف متى استُخدمت خدمة ذات امتيازات؛ هنا قد يظهر <b>4673</b>.","ولو حاول شخص تنفيذ عملية على كائن محمي ذي امتيازات، قد يظهر <b>4674</b>.","قال فِطين: «إذن 4672 يخبرنا عن امتيازات جلسة الدخول، و4673 عن استدعاء خدمة ذات امتيازات، و4674 عن محاولة عملية على كائن ذي امتيازات»."],"dialogue":"الأرقام الثلاثة ليست مترادفة: 4672 امتيازات جلسة، 4673 خدمة ذات امتيازات، 4674 عملية على كائن محمي.","memory":"72 يحمل المفاتيح، 73 يستدعي خدمة، 74 يحاول عملية على خزنة.","illustration":"treasure"}],"quiz":{"q":"رأيت 4672 بعد دخول حساب مسؤول معروف. ما التصرف الصحيح؟","options":["أعلن اختراقاً فوراً","اربطه بـ4624 عبر Logon ID وتحقق من الحساب والسياق","احذف الحساب"],"correct":1,"why":"4672 قد يكون طبيعياً للحسابات الإدارية وSYSTEM. اربطه بجلسة تسجيل الدخول وافحص الامتيازات ومصدر النشاط."}},{"id":4,"icon":"🏘️","title":"سجل سكان المدينة","short":"إنشاء الحسابات وتغيير المجموعات","level":"أساسي جداً","glow":"#79c5a9","events":["4720","4722","4723","4724","4725","4726","4738","4728","4729","4732","4733","4756","4757"],"summary":"من أنشأ مواطناً جديداً؟ ومن أدخله إلى جماعة الحراس؟","scenes":[{"label":"مولود جديد في المدينة","title":"بطاقة المواطن الجديد","speaker":"أمينة السجل","role":"مسؤولة حسابات المستخدمين","avatar":"👩🏻‍💼","characters":"👩🏻‍💼　🪪　👦🏻","caption":"مكتب سجل السكان","text":["في صباح الاثنين، وصلت طلبية رسمية لإنشاء حساب لموظف جديد. فتحت أمينة السجل دفتر السكان، وأنشأت بطاقة باسم Lina.","كتب الحارس <b>4720</b>: تم إنشاء حساب مستخدم. وعندما فعّلت البطاقة سجّل <b>4722</b>.","قالت أمينة السجل: «لو حاول صاحب الحساب تغيير كلمة مروره فذلك <b>4723</b>. أما محاولة إعادة تعيين كلمة المرور بواسطة جهة أخرى فهي <b>4724</b>»."],"dialogue":"4720 إنشاء، 4722 تفعيل، 4723 محاولة تغيير كلمة المرور، 4724 محاولة إعادة تعيينها.","memory":"20 وُلد حساب، 22 استيقظ، 23 غيّر بنفسه، 24 أعاد المسؤول تعيين المفتاح.","illustration":"village"},{"label":"تغيير البطاقات","title":"بطاقة عُطلت وأخرى حُذفت","speaker":"أمينة السجل","role":"حارسة سجل الحسابات","avatar":"👩🏻‍💼","characters":"👩🏻‍💼　🪪　🗑️","caption":"أرشيف الحسابات","text":["انتقل موظف إلى قسم آخر، فقرر المدير تعطيل حسابه مؤقتاً. كتب الحارس <b>4725</b>. وبعد انتهاء الحاجة إلى الحساب وحذفه، ظهر <b>4726</b>.","أما إذا تغيرت خصائص الحساب، مثل بعض بياناته، فقد يظهر <b>4738</b>.","هنا ينبه فِطين: «لا تخلط بين تعطيل الحساب وحذفه، ولا تنسَ أن تسأل من نفّذ التغيير وهل كان معتمداً»."],"dialogue":"4725 تعطيل، 4726 حذف، 4738 تعديل خصائص حساب.","memory":"25 أوقف البطاقة، 26 أزالها، 38 غيّر بياناتها.","illustration":"village"},{"label":"جماعات المملكة","title":"من دخل جماعة الحراس؟","speaker":"قائد الحرس","role":"مسؤول مجموعات الأمان","avatar":"🛡️","characters":"🛡️　👦🏻　🏰","caption":"قاعة الجماعات","text":["في المدينة جماعات مختلفة. إذا أُضيف شخص إلى Security-Enabled Global Group يسجل <b>4728</b>، وإذا أُزيل منها يسجل <b>4729</b>.","أما Local Group فلها <b>4732</b> عند إضافة عضو و<b>4733</b> عند إزالته. ومجموعة Universal لها <b>4756</b> للإضافة و<b>4757</b> للإزالة.","صرخ فِطين: «انتبهوا! أخطر مشهد هو إضافة حساب غير متوقع إلى مجموعة مثل Administrators. لكن افحص المجموعة ونطاقها وصاحب التغيير قبل الحكم»."],"dialogue":"Global: 4728/4729. Local: 4732/4733. Universal: 4756/4757.","memory":"28/29 جماعة Global، 32/33 جماعة Local، 56/57 جماعة Universal.","illustration":"hall"}],"quiz":{"q":"وجدت 4732 لحساب جديد أُضيف إلى Administrators. ما أهم شيء تفحصه؟","options":["لون خلفية الجهاز","هوية المنفذ والعضو والمجموعة ووجود تغيير معتمد","عدد الملفات على سطح المكتب"],"correct":1,"why":"4732 يخص إضافة عضو إلى Security-Enabled Local Group. راجع Subject وMember وTarget Group، خصوصاً المجموعات ذات الصلاحيات الحساسة."}},{"id":5,"icon":"⚙️","title":"مصنع العربات والعمليات","short":"Process Creation وParent / Child","level":"أساسي جداً","glow":"#72b4ee","events":["4688","4689","S1","S5"],"summary":"كيف نعرف أي برنامج بدأ؟ ومن الذي أطلقه؟","scenes":[{"label":"العربة الجديدة","title":"الحارس يسجل خروج عربة من المصنع","speaker":"فِطين مصور العمليات","role":"مراقب العمليات","avatar":"🦊","characters":"🦊　⚙️　🚗","caption":"مصنع العمليات","text":["في مصنع المملكة، كل برنامج يعمل هو عربة تسير داخل المدينة. عندما تبدأ عربة جديدة، يسجل Windows Security الحدث <b>4688</b>: Process Creation.","قد يخبرنا 4688 باسم العملية ومسارها والعملية التي أنشأتها، وقد يتضمن Command Line إذا فُعّل إعداد تسجيل سطر الأوامر.","وعندما تنتهي العملية قد يظهر <b>4689</b>. هكذا نعرف بداية الرحلة ونهايتها."],"dialogue":"4688 = Process بدأ. 4689 = Process انتهى. لا تخلط بينهما وبين Sysmon IDs.","memory":"88 انطلقت العربة، 89 انتهت الرحلة.","illustration":"factory"},{"label":"من أطلق العربة؟","title":"سلسلة الأب والابن","speaker":"فِطين مصور العمليات","role":"محقق Parent / Child","avatar":"🦊","characters":"🦊　🧑🏻‍💻　🧩","caption":"مسار العمليات","text":["وجد فِطين أن explorer.exe أطلق برنامجاً آخر. هذه علاقة Parent وChild. ثم رأى في سجل آخر أن برنامجاً غير متوقع أطلق PowerShell.","قال: «لا أنظر إلى اسم العملية وحده. أسأل من أطلقها؟ وما الأمر الذي نفذته؟ وأي مستخدم كان يعمل بها؟».","وإذا استخدمنا Sysmon، فإن الحدث <b>1</b> يسجل Process Create بتفاصيل أغنى مثل ParentImage وCommandLine وHashes وProcess GUID بحسب الإعداد. والحدث <b>5</b> يسجل انتهاء العملية."],"dialogue":"Security 4688 وSysmon 1 كلاهما يتناول إنشاء عملية، لكنهما من مصدرين مختلفين وبتفاصيل مختلفة.","memory":"Security: 88/89. Sysmon: 1 يبدأ، 5 ينتهي.","illustration":"factory"}],"quiz":{"q":"أي معلومة تساعدك على معرفة لماذا بدا تشغيل PowerShell مريباً؟","options":["Parent Process وCommand Line والحساب","اسم خلفية سطح المكتب","حجم شاشة الجهاز"],"correct":0,"why":"العلاقة بين Parent وChild والـCommand Line والحساب تساعد في تفسير سياق إنشاء العملية. وتأكد من تفعيل تسجيل Command Line في 4688."}},{"id":6,"icon":"🪄","title":"الساحر PowerShell ودفتر التعويذات","short":"Module Logging وScript Block","level":"مهم جداً","glow":"#b69aef","events":["4103","4104"],"summary":"كيف نقرأ ما فعله PowerShell بدلاً من الاكتفاء بمعرفة أنه اشتغل؟","scenes":[{"label":"الساحر يبدأ العمل","title":"تعويذة PowerShell الغامضة","speaker":"الساحر باورشيل","role":"مشغل أوامر المملكة","avatar":"🧙🏽","characters":"🧙🏽　📜　✨","caption":"مختبر التعويذات","text":["في برج المملكة يعيش الساحر PowerShell. يستطيع تنفيذ أوامر إدارية كثيرة؛ يستخدمه المسؤولون يومياً، وقد يسيء المهاجم استخدامه أيضاً.","رأى فِطين في الحدث 4688 أن <b>powershell.exe</b> بدأ العمل. لكنه أراد معرفة ماذا فعل الساحر داخل البرج، لا مجرد أنه فتح الباب.","لذلك فتح دفتر PowerShell Operational. وجد <b>4103</b> الذي يرتبط بـModule Logging، ويسجل تفاصيل عن عمليات ووحدات PowerShell عند تفعيلها."],"dialogue":"4103 = سجل نشاط Modules. يخبرك بتفاصيل عمليات PowerShell التي شملها Module Logging.","memory":"4103 = الساحر استعمل أدواته ووحداته.","illustration":"wizard"},{"label":"نسخة التعويذة","title":"الكاتب ينسخ كلمات السحر","speaker":"كاتب المملكة","role":"مسجل Script Blocks","avatar":"📚","characters":"📚　🧙🏽　📝","caption":"دفتر التعويذات","text":["قال فِطين: «أريد نص التعويذة نفسها». فأراه الكاتب الحدث <b>4104</b>، الذي يسجل Script Block Text عندما يكون Script Block Logging مفعلاً.","قرأوا النص ووجدوا أوامر مألوفة في حالة، وأوامر غير معتادة في حالة أخرى. لكن الكاتب حذرهم: «أنا أسجل ما عالجه PowerShell، ولا أضمن أن كل أمر نجح».","قد يتجزأ النص الطويل إلى عدة رسائل، لذلك افحص ScriptBlock ID وMessage Number واجمع الأجزاء عند الحاجة. ولا تنسَ حماية السجلات لأنها قد تحتوي بيانات حساسة."],"dialogue":"4104 = نص Script Block الذي عالجه PowerShell. التسجيل يحتاج إلى تفعيل، ولا يثبت نجاح التنفيذ.","memory":"4104 = الكاتب كتب نص التعويذة؛ اقرأ النص كاملاً ولا تفترض نجاحه.","illustration":"wizard"}],"quiz":{"q":"وجدت 4104 يحتوي على Script Block مشبوه. ماذا يثبت الحدث؟","options":["أن كل الأوامر نجحت","أن PowerShell عالج Script Block بهذا المحتوى، وليس بالضرورة نجاحه","أن الجهاز أصيب حتماً بفيروس"],"correct":1,"why":"4104 يسجل محتوى Script Block المعالج عند تفعيل Script Block Logging. يحتاج المحلل إلى ربطه بالعملية والحساب والنتيجة."}},{"id":7,"icon":"🚪","title":"الأبواب السرية والمواعيد الخفية","short":"Services وScheduled Tasks وPersistence","level":"مهم جداً","glow":"#e99879","events":["4697","4698","4699","4700","4701","4702"],"summary":"كيف يحاول برنامج البقاء في المملكة بعد إعادة التشغيل؟","scenes":[{"label":"باب يعمل وحده","title":"الخدمة التي لا تنام","speaker":"فِطين","role":"محقق الاستمرارية","avatar":"🦊","characters":"🦊　🚪　⚙️","caption":"ممر الخدمات","text":["كان اللص يعلم أن مغادرة المستخدم قد تقطع طريقه. فحاول إنشاء باب يعمل وحده حتى بعد إعادة تشغيل الجهاز: Windows Service.","عندما تُثبّت خدمة جديدة قد يظهر <b>4697</b>. قرأ فِطين Service Name وService File Name وService Account، ثم سأل: «هل هذه الخدمة معروفة؟ وهل مسارها وتوقيع ملفها طبيعيان؟».","الخدمات كثيرة ومشروعة؛ لا تجعل الاسم الغريب وحده حكماً. افحص الملف والحساب ووقت التثبيت ومن قام به."],"dialogue":"4697 = تثبيت Service. ابحث عن اسمها وملفها والحساب الذي تعمل به.","memory":"97 = خدمة جديدة قد تظل تعمل في الخلفية.","illustration":"secret"},{"label":"موعد في التقويم","title":"المهمة التي تعود كل يوم","speaker":"أمين التقويم","role":"مراقب Scheduled Tasks","avatar":"🧑🏻‍🏫","characters":"🧑🏻‍🏫　📅　🦊","caption":"تقويم القصر","text":["وجد اللص طريقة أخرى: يكتب موعداً في تقويم المملكة ليعمل برنامج في وقت معين أو عند تسجيل الدخول. هذه Scheduled Task.","عند إنشاء المهمة يظهر <b>4698</b>، وعند حذفها <b>4699</b>. إذا فُعّلت مهمة يظهر <b>4700</b>، وإذا عُطلت <b>4701</b>، وإذا عُدّلت <b>4702</b>.","فتح فِطين محتوى المهمة وفحص Actions وTriggers والحساب الذي ستعمل به. وجد أن اسم المهمة يشبه خدمة تحديث، لكن الأمر الذي تنفذه لا يتفق مع الاسم!"],"dialogue":"4698 إنشاء، 4699 حذف، 4700 تفعيل، 4701 تعطيل، 4702 تعديل Scheduled Task.","memory":"98 وُلد الموعد، 99 مُسح، 00 اشتغل، 01 توقف، 02 تغيّر.","illustration":"calendar"}],"quiz":{"q":"ظهر 4698 لمهمة باسم يبدو تابعاً لـWindows Update. ما الذي تفحصه أولاً؟","options":["الاسم فقط","Task Actions وTriggers والحساب والملف الذي يتم تشغيله","لون أيقونة المهمة"],"correct":1,"why":"قد يتشابه اسم المهمة مع مهام Windows الشرعية. المحتوى الفعلي والأمر والـTrigger والحساب أهم من الاسم."}},{"id":8,"icon":"📚","title":"المكتبة الملكية والملفات السرية","short":"Network Shares وFile Access","level":"مهم","glow":"#6eb8c1","events":["5140","5145","4663"],"summary":"من دخل مشاركة الملفات؟ وهل فتح ملفاً بعينه؟","scenes":[{"label":"باب المكتبة","title":"أحمد يدخل مكتبة الشركة","speaker":"أمين المكتبة","role":"مسؤول الملفات المشتركة","avatar":"📚","characters":"📚　👦🏻　🗝️","caption":"المكتبة الملكية","text":["في مملكة Windows توجد مكتبة مشتركة اسمها \\FILESERVER\\Finance. دخل أحمد إلى المشاركة من جهازه.","سجّل الحارس <b>5140</b>: تم الوصول إلى Network Share. هذا يخبرنا أن جلسة وصلت إلى المشاركة، لكنه لا يثبت أي ملف محدد تمت قراءته أو نسخه.","قال أمين المكتبة: «لا تخلط بين دخول المكتبة وفتح كتاب بعينه»."],"dialogue":"5140 = الوصول إلى Network Share، وليس دليلاً على تسريب ملف محدد.","memory":"5140 = دخل المكتبة.","illustration":"library"},{"label":"كتاب محدد","title":"أمين المكتبة يفحص تصريح الكتاب","speaker":"أمين المكتبة","role":"مراقب صلاحيات الملفات","avatar":"📚","characters":"📚　📄　🔍","caption":"رف الملفات السرية","text":["طلب أحمد ملفاً اسمه Salaries.xlsx. فحص النظام هل يمكن منحه الوصول المطلوب، وقد يسجل ذلك الحدث <b>5145</b> مع Relative Target Name وAccesses.","وفي تدقيق نظام الملفات، يمكن أن يظهر <b>4663</b> عند استخدام حق وصول على كائن، إذا فُعّلت سياسة Audit File System ووُضعت SACL مناسبة.","قال فِطين: «هذه سجلات وصول، وليست إثباتاً أن الملف سُرّب خارج الشركة. ابحث عن أدلة النسخ أو النقل أو الاتصال الخارجي»."],"dialogue":"5145 = فحص صلاحية الوصول إلى هدف داخل المشاركة. 4663 = استخدام حق وصول على كائن عند تهيئة التدقيق.","memory":"5140 دخل المكتبة، 5145 فحص تصريح كتاب، 4663 سجّل استخدام حق الوصول.","illustration":"library"}],"quiz":{"q":"ما الحدث الذي يسجل أول وصول إلى Network Share في الجلسة غالباً؟","options":["5140","1102","4720"],"correct":0,"why":"5140 يسجل الوصول إلى مشاركة شبكية. أما 5145 فيقدم فحصاً أكثر تفصيلاً للوصول المطلوب إلى كائن داخل المشاركة."}},{"id":9,"icon":"📕","title":"الدفتر الممزق وصمت الحراس","short":"مسح السجلات وتغيير Audit Policy","level":"مهم جداً","glow":"#ed8c8c","events":["1102","4719","104"],"summary":"ماذا يحدث عندما يحاول شخص إخفاء ما كتبه الحارس؟","scenes":[{"label":"دفتر مفقود","title":"من مزّق دفتر الحارس؟","speaker":"العم حارس الدفتر","role":"مسؤول Security Log","avatar":"🧙🏻‍♂️","characters":"🧙🏻‍♂️　📕　🕵🏻","caption":"غرفة السجلات","text":["بعد مغامرة طويلة، دخل شخص إلى غرفة الحراس ومسح Security Audit Log. عندما حدث ذلك، ظهر الحدث <b>1102</b>.","توقف الحارس وقال: «دفتر Security مُسح! أريد معرفة الحساب الذي نفذ ذلك، وهل كان مسؤولاً مخولاً أم لا».","لم يتوقف فِطين عند 1102؛ بحث عن نسخة مركزية في SIEM أو Windows Event Forwarding، وعن أحداث قبل المسح وأجهزة أخرى سجلت النشاط نفسه."],"dialogue":"1102 = Security Audit Log cleared. مؤشر مهم، لكنه يحتاج إلى معرفة من مسح السجل ولماذا.","memory":"1102 = دفتر الأمن مُسح.","illustration":"book"},{"label":"تغيير تعليمات الحارس","title":"شخص غيّر قائمة ما يجب تسجيله","speaker":"فِطين","role":"محقق سلامة التسجيل","avatar":"🦊","characters":"🦊　📜　⚙️","caption":"قواعد الحراسة","text":["اكتشف فِطين أن شخصاً آخر غيّر سياسة التدقيق حتى لا تسجل بعض الأنشطة مستقبلاً. قد يظهر الحدث <b>4719</b> عند تغيير System Audit Policy.","أما الحدث <b>104</b> من مصدر Microsoft-Windows-Eventlog في System فيشير إلى مسح ملف سجل أحداث؛ واسم القناة الممسوحة يظهر في التفاصيل.","قال فِطين: «1102 خاص بمسح Security Audit Log. 104 أعم لسجل أحداث. و4719 تغيير سياسة التدقيق. هذه ثلاث قصص مختلفة»."],"dialogue":"1102 مسح Security، 104 مسح سجل Events، 4719 تغيير Audit Policy.","memory":"1102 دفتر الأمن، 104 دفتر سجل، 4719 قواعد ما يكتبه الحارس.","illustration":"book"}],"quiz":{"q":"ما الفرق الأساسي بين 1102 و4719؟","options":["لا يوجد فرق","1102 مسح Security Audit Log، و4719 تغيير System Audit Policy","4719 يعني إنشاء حساب"],"correct":1,"why":"1102 يسجل مسح سجل Security. أما 4719 فيسجل تغيير سياسة التدقيق، وقد يؤثر في التسجيل مستقبلاً."}},{"id":10,"icon":"🦉","title":"المخبر Sysmon وعينه الثاقبة","short":"تفاصيل العمليات والشبكة والملفات","level":"مهم جداً","glow":"#8eb6eb","events":["S1","S3","S5","S7","S8","S10","S11","S12","S13","S14","S22","S25","S4"],"summary":"المخبر يرى تفاصيل أكثر؛ لنجمع الأدلة في سلسلة واحدة.","scenes":[{"label":"كاميرا المخبر","title":"المخبر الذي لا يترك تفصيلاً","speaker":"المخبر سيسمون","role":"مراقب تفاصيل النظام","avatar":"🦉","characters":"🦉　🔎　💻","caption":"برج المراقبة","text":["في أعلى البرج يعيش المخبر Sysmon. لا يحكم على الناس؛ بل يراقب سلوك العمليات والشبكة والملفات ويكتب ما شاهده في قناة Microsoft-Windows-Sysmon/Operational.","عندما تبدأ عملية يسجل <b>Sysmon 1</b>. وعندما تنتهي يسجل <b>Sysmon 5</b>. وعند اتصال شبكة قد يسجل <b>Sysmon 3</b> إذا كان نوع الحدث مفعلاً في الإعداد.","قال المخبر: «لا تخلط بين Sysmon 1 وSecurity 4688؛ كلاهما Process Creation لكن المصدر والحقول مختلفان»."],"dialogue":"Sysmon 1 إنشاء عملية، 5 إنهاؤها، 3 اتصال شبكة. Sysmon 3 معطل افتراضياً في الإعداد الافتراضي.","memory":"1 بدأ، 5 انتهى، 3 اتصل بالشبكة — كل ذلك داخل Sysmon.","illustration":"watchtower"},{"label":"آثار العربة","title":"ملف وDNS واتصال خارجي","speaker":"المخبر سيسمون","role":"مراقب الشبكة والملفات","avatar":"🦉","characters":"🦉　📡　📁","caption":"خريطة الاتصالات","text":["رأى المخبر أن العملية سألت دليل العناوين عن موقع؛ فسجل <b>Sysmon 22</b> DNS Query. وبعدها اتصلت بعنوان خارجي؛ فظهر <b>Sysmon 3</b> إذا كان مفعلاً.","ثم أنشأت العملية ملفاً جديداً، فسجل <b>Sysmon 11</b>. وإذا حمّلت DLL فقد يظهر <b>Sysmon 7</b>. وإذا وصلت إلى عملية أخرى قد يظهر <b>Sysmon 10</b>، وإن أنشأت Thread في عملية أخرى فقد يظهر <b>Sysmon 8</b>.","وفحص المخبر خزانة Registry: 12 لإضافة/حذف كائن، و13 لتعيين قيمة، و14 لإعادة تسمية كائن. أما 25 فيرصد أنماط Process Tampering."],"dialogue":"22 DNS Query، 3 Network Connect، 11 File Create، 7 Image Load، 10 Process Access، 8 Remote Thread، 12–14 Registry، 25 Process Tampering.","memory":"22 سأل، 3 اتصل، 11 أنشأ ملفاً، 7 حمّل، 10 وصل إلى عملية، 8 أنشأ Thread، 12–14 Registry، 25 تلاعب.","illustration":"watchtower"},{"label":"القصة الكاملة","title":"لا تحكم من دليل واحد","speaker":"المخبر سيسمون","role":"شاهد الأدلة","avatar":"🦉","characters":"🦉　🦊　🧙🏻‍♂️","caption":"غرفة التحقيق","text":["جمع فِطين الأدلة في خط زمني: Security 4624 أظهر تسجيل الدخول، Security 4688 أظهر بدء العملية، Sysmon 1 كشف تفاصيلها، Sysmon 22 كشف استعلام DNS، وSysmon 3 كشف اتصال الشبكة.","ثم أظهر Sysmon 11 إنشاء ملف. لم يقل الفريق «هذا اختراق مؤكد» من حدث واحد؛ بل فحص الـHash والوجهة والعملية الأم والملف والسياق، ثم صنّف الحادث بناءً على مجموع الأدلة.","ابتسم الحارس: «هكذا يصبح المحقق ذكياً. لا يحفظ الأرقام كأغنية فقط؛ بل يعرف أي دليل يطلب بعد كل دليل»."],"dialogue":"الأحداث أدلة سلوكية. قوتها تظهر عندما نربط التوقيت والحساب والعملية والاتصال والملف.","memory":"اربط الدخول ← العملية ← DNS ← الاتصال ← الملف. القصة أهم من رقم منفرد.","illustration":"watchtower"}],"quiz":{"q":"أي تسلسل يربط إنشاء عملية باتصالها الشبكي ثم استعلام DNS؟","options":["Sysmon 1 ثم 22 ثم 3","1102 ثم 4720 ثم 4740","5140 ثم 5145 ثم 4634"],"correct":0,"why":"Sysmon 1 يسجل إنشاء العملية، و22 يسجل DNS Query، و3 يسجل Network Connect إذا كان مفعلاً. اربطها بالـProcess GUID والتوقيت."}}];
+'use strict';
+/* ============ مدينة Windows العجيبة — منطق التطبيق ============ */
+
+const $ = id => document.getElementById(id);
+
+/* ---------- الحالة ---------- */
+let completed = new Set(JSON.parse(localStorage.getItem('wct_done') || '[]'));
+let quizAnswers = JSON.parse(localStorage.getItem('wct_ans') || '{}');
+let currentChapter = 0;
+let currentScene = 0;
+let libChannel = 'all';
+let libPrio = 'all';
+let libQuery = '';
+
+/* ---------- أدوات ---------- */
+function evName(id){ return id.startsWith('S') ? 'Sysmon ' + id.slice(1) : id; }
+
+function chanGroup(id, e){
+  if (id.startsWith('S')) return 'sysmon';
+  if (e.channel.includes('PowerShell')) return 'powershell';
+  if (e.channel.startsWith('System')) return 'system';
+  return 'security';
+}
+const CHAN_AR = { security: 'Security', sysmon: 'Sysmon', powershell: 'PowerShell', system: 'System' };
+
+function levelClass(lv){
+  return lv === 'أساسي جداً' ? 'level-0' : (lv === 'مهم' ? 'level-1' : 'level-2');
+}
+const ICON_TILES = ['#F6C2B6','#FBE3A9','#C9C6F5','#BFE5CC','#F2CDB4','#DFD3F3','#F6C2B6','#FBE3A9','#C9C6F5','#BFE5CC'];
+
+/* ---------- راوي المدينة: نطق القصص والأحداث بالمصري ---------- */
+let speechChunks = [];
+let speechChunkIndex = 0;
+let speechRunToken = 0;
+let speechCurrentLabel = '';
+let speechWasStarted = false;
+
+function egyptianizeNarration(value){
+  let text = String(value || '').replace(/\s+/g, ' ').trim();
+  const swaps = [
+    [/لا يعني بالضرورة/g, 'مش معناه بالضرورة'],
+    [/لا يثبت وحده/g, 'مش دليل لوحده على'],
+    [/لا يثبت/g, 'مش بيثبت'],
+    [/ليس دليلاً على/g, 'مش دليل على'],
+    [/ليس دليلًا على/g, 'مش دليل على'],
+    [/عندما حدث ذلك/g, 'ولما ده حصل'],
+    [/بعد مغامرة طويلة/g, 'بعد مغامرة طويلة كده'],
+    [/أريد معرفة/g, 'عايز أعرف'],
+    [/اكتشف فِطين أن/g, 'فِطين اكتشف إن'],
+    [/قال فِطين/g, 'فِطين قال'],
+    [/قال الحارس/g, 'الحارس قال'],
+    [/توقف الحارس وقال/g, 'الحارس وقف وقال'],
+    [/تحقق من/g, 'اتأكد من'],
+    [/ابحث عن/g, 'دور على'],
+    [/افحص/g, 'بص على'],
+    [/قد يظهر/g, 'ممكن يظهر'],
+    [/قد يسجل/g, 'ممكن يسجل'],
+    [/قد يكون/g, 'ممكن يكون'],
+    [/عند توفره/g, 'لو متاح'],
+    [/عند تفعيل/g, 'لما تفعّل'],
+    [/عندها/g, 'ساعتها'],
+    [/بعد ذلك/g, 'بعد كده'],
+    [/من أجل/g, 'علشان'],
+    [/يحتاج إلى/g, 'محتاج'],
+    [/لا تحكم/g, 'ما تحكمش'],
+    [/لا تحفظ/g, 'ما تحفظش'],
+    [/تم مسح/g, 'اتمسح'],
+    [/تم إنشاء/g, 'اتعمل'],
+    [/عندما/g, 'لما'],
+    [/حينما/g, 'لما'],
+    [/هذا/g, 'ده'],
+    [/هذه/g, 'دي'],
+    [/الذي/g, 'اللي'],
+    [/التي/g, 'اللي'],
+    [/الذين/g, 'اللي'],
+    [/لكن/g, 'بس'],
+    [/لذلك/g, 'وعلشان كده'],
+    [/ثم/g, 'وبعد كده'],
+    [/ليس/g, 'مش'],
+    [/يجب/g, 'لازم'],
+    [/قد/g, 'ممكن'],
+    [/يظهر/g, 'بيظهر'],
+    [/يسجل/g, 'بيسجل'],
+    [/شخص/g, 'واحد'],
+    [/غرفة/g, 'أوضة'],
+    [/المستخدم/g, 'اليوزر'],
+    [/داخل/g, 'جوه'],
+    [/ماذا/g, 'إيه'],
+    [/لماذا/g, 'ليه'],
+    [/كيف/g, 'إزاي'],
+    [/أحسنت/g, 'برافو عليك'],
+    [/تذكر/g, 'افتكر']
+  ];
+  for (const [pattern, replacement] of swaps) text = text.replace(pattern, replacement);
+  return text.replace(/\s+([،؛.!؟])/g, '$1').trim();
+}
+
+function stripMarkup(html){
+  const box = document.createElement('div');
+  box.innerHTML = String(html || '');
+  return (box.innerText || box.textContent || '').replace(/\s+/g, ' ').trim();
+}
+
+function splitSpeechIntoChunks(text, maxLength = 230){
+  const sentences = String(text || '').split(/(?<=[.!؟?؛。])\s+/u).filter(Boolean);
+  const chunks = [];
+  let current = '';
+  for (const sentence of sentences.length ? sentences : [String(text || '')]){
+    if (sentence.length > maxLength){
+      const words = sentence.split(/\s+/);
+      for (const word of words){
+        if (current && (current + ' ' + word).length > maxLength){ chunks.push(current); current = ''; }
+        current = current ? current + ' ' + word : word;
+      }
+      continue;
+    }
+    if (current && (current + ' ' + sentence).length > maxLength){ chunks.push(current); current = sentence; }
+    else current = current ? current + ' ' + sentence : sentence;
+  }
+  if (current) chunks.push(current);
+  return chunks;
+}
+
+function availableArabicVoice(){
+  if (!('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  return voices.find(v => /^ar[-_]eg/i.test(v.lang || '')) || voices.find(v => /^ar/i.test(v.lang || '')) || null;
+}
+
+function updateSpeechDock(status){
+  const dock = $('audioDock');
+  if (!dock) return;
+  dock.classList.add('visible');
+  if (status) $('audioStatus').textContent = status;
+}
+
+function finishSpeech(message = 'انتهى التشغيل ✓'){
+  $('audioStatus').textContent = message;
+  $('audioToggle').textContent = '▶ إعادة';
+  $('audioToggle').disabled = !speechChunks.length;
+  $('audioStop').disabled = true;
+}
+
+function speakNextChunk(token){
+  if (token !== speechRunToken) return;
+  if (speechChunkIndex >= speechChunks.length){
+    finishSpeech('خلصت الحكاية ✓');
+    return;
+  }
+  const utterance = new SpeechSynthesisUtterance(speechChunks[speechChunkIndex++]);
+  const voice = availableArabicVoice();
+  utterance.lang = voice ? voice.lang : 'ar-EG';
+  if (voice) utterance.voice = voice;
+  utterance.rate = Number($('audioRate').value || 0.82);
+  utterance.pitch = 1.02;
+  utterance.volume = 1;
+  utterance.onstart = () => {
+    if (token !== speechRunToken) return;
+    $('audioStatus').textContent = '🔊 الراوي بيتكلم دلوقتي';
+    $('audioToggle').textContent = '⏸ إيقاف مؤقت';
+    $('audioToggle').disabled = false;
+    $('audioStop').disabled = false;
+  };
+  utterance.onend = () => speakNextChunk(token);
+  utterance.onerror = event => {
+    if (token !== speechRunToken || event.error === 'canceled' || event.error === 'interrupted') return;
+    $('audioStatus').textContent = 'حصلت مشكلة في الصوت؛ جرّب تشغيله مرة تانية.';
+    $('audioToggle').textContent = '▶ إعادة';
+    $('audioStop').disabled = true;
+  };
+  window.speechSynthesis.speak(utterance);
+}
+
+function playNarration(text, label){
+  if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined'){
+    toast('المتصفح الحالي لا يدعم تشغيل الكلام الصوتي. جرّب Chrome أو Edge.');
+    return;
+  }
+  const spokenText = egyptianizeNarration(text);
+  speechChunks = splitSpeechIntoChunks(spokenText);
+  speechChunkIndex = 0;
+  speechCurrentLabel = label || 'حكاية من مدينة Windows';
+  speechWasStarted = true;
+  speechRunToken++;
+  const token = speechRunToken;
+  window.speechSynthesis.cancel();
+  $('audioCurrent').textContent = speechCurrentLabel;
+  updateSpeechDock('⏳ بيجهّز الحكاية...');
+  $('audioToggle').textContent = '⏸ إيقاف مؤقت';
+  $('audioToggle').disabled = false;
+  $('audioStop').disabled = false;
+  speakNextChunk(token);
+}
+
+function sceneNarration(chapterIndex, sceneIndex){
+  const chapter = CHAPTERS[chapterIndex];
+  const scene = chapter && chapter.scenes[sceneIndex];
+  if (!scene) return;
+  const paragraphs = scene.text.map(stripMarkup).join(' ');
+  const text = [
+    'يلا نسمع حكاية جديدة من مدينة ويندوز.',
+    'المغامرة: ' + chapter.title,
+    'المشهد: ' + scene.title,
+    scene.caption,
+    'معانا ' + scene.speaker + '، ' + scene.role + '.',
+    paragraphs,
+    'والشخصية بتقول: ' + scene.dialogue,
+    'ومفتاح الحفظ: ' + scene.memory
+  ].filter(Boolean).join(' ');
+  playNarration(text, chapter.title + ' — ' + scene.title);
+}
+
+function chapterNarration(chapterIndex){
+  const chapter = CHAPTERS[chapterIndex];
+  if (!chapter) return;
+  const parts = ['أهلاً بيك في المغامرة ' + chapter.id + ': ' + chapter.title + '.', chapter.summary];
+  chapter.scenes.forEach((scene, i) => {
+    parts.push('المشهد ' + (i + 1) + ': ' + scene.title + '.');
+    parts.push(scene.text.map(stripMarkup).join(' '));
+    parts.push(scene.dialogue, 'مفتاح الحفظ: ' + scene.memory);
+  });
+  parts.push('وبكده نكون خلصنا المغامرة. افتكر الفكرة واربط كل حدث بالسياق بتاعه.');
+  playNarration(parts.filter(Boolean).join(' '), 'المغامرة كاملة: ' + chapter.title);
+}
+
+function eventNarration(id){
+  const event = EVENTS[id];
+  if (!event) return;
+  const idSpoken = id.startsWith('S') ? 'سايسمون ' + id.slice(1) : 'الحدث رقم ' + id;
+  const text = [
+    idSpoken + '.', event.ar + '.', event.name + '.',
+    'القناة: ' + event.channel + '.',
+    'المعنى ببساطة: ' + event.meaning,
+    'مفتاح الحفظ: ' + event.memory,
+    'أهم الحقول: ' + event.fields,
+    'خلي بالك: ' + event.caution
+  ].join(' ');
+  playNarration(text, 'شرح الحدث ' + evName(id));
+}
+
+function quizNarration(chapterIndex){
+  const chapter = CHAPTERS[chapterIndex];
+  if (!chapter) return;
+  const q = chapter.quiz;
+  const choices = q.options.map((option, index) => 'الاختيار ' + (index + 1) + ': ' + option).join('. ');
+  playNarration('يلا نراجع سؤال المحقق. ' + q.q + '. ' + choices + '. فكر في الإجابة. والتفسير: ' + q.why,
+    'مراجعة سؤال المحقق — ' + chapter.title);
+}
+
+$('audioToggle').addEventListener('click', () => {
+  if (!('speechSynthesis' in window)) return;
+  const synth = window.speechSynthesis;
+  if (synth.speaking && !synth.paused){
+    synth.pause();
+    $('audioStatus').textContent = '⏸ الصوت متوقف مؤقتاً';
+    $('audioToggle').textContent = '▶ استكمال';
+    return;
+  }
+  if (synth.paused){
+    synth.resume();
+    $('audioStatus').textContent = '🔊 استكملنا الحكاية';
+    $('audioToggle').textContent = '⏸ إيقاف مؤقت';
+    return;
+  }
+  if (speechChunks.length){
+    speechRunToken++;
+    const token = speechRunToken;
+    window.speechSynthesis.cancel();
+    speechChunkIndex = 0;
+    $('audioToggle').textContent = '⏸ إيقاف مؤقت';
+    $('audioStop').disabled = false;
+    speakNextChunk(token);
+  }
+});
+
+$('audioStop').addEventListener('click', () => {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  speechRunToken++;
+  $('audioStatus').textContent = 'تم إيقاف الصوت';
+  $('audioToggle').textContent = '▶ إعادة';
+  $('audioToggle').disabled = !speechChunks.length;
+  $('audioStop').disabled = true;
+});
+
+$('audioMinimize').addEventListener('click', () => {
+  const dock = $('audioDock');
+  dock.classList.toggle('collapsed');
+  $('audioMinimize').textContent = dock.classList.contains('collapsed') ? '+' : '−';
+  $('audioMinimize').setAttribute('aria-label', dock.classList.contains('collapsed') ? 'توسيع مشغل الصوت' : 'تصغير مشغل الصوت');
+});
+
+function updateVoiceNote(){
+  const voice = availableArabicVoice();
+  $('audioVoiceNote').textContent = voice
+    ? 'الصوت العربي المتاح: ' + voice.name + ' (' + voice.lang + '). تم ضبط لغة القراءة على العربية المصرية قدر الإمكان.'
+    : 'النطق بالعربية المصرية (ar-EG) عند توفره. الصوت يعتمد على المتصفح والأصوات المثبتة على جهازك.';
+}
+if ('speechSynthesis' in window){
+  updateVoiceNote();
+  window.speechSynthesis.onvoiceschanged = updateVoiceNote;
+}
+
+let toastTimer;
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function saveCompleted(){ localStorage.setItem('wct_done', JSON.stringify([...completed])); }
+function saveAnswers(){ localStorage.setItem('wct_ans', JSON.stringify(quizAnswers)); }
+
+/* ---------- التنقل بين الأقسام ---------- */
+function showView(v){
+  $('view-home').hidden = v !== 'home';
+  $('view-chapter').hidden = v !== 'chapter';
+  $('view-library').hidden = v !== 'library';
+  $('mobileMenu').classList.remove('open');
+  window.scrollTo(0, 0);
+}
+function gotoMap(){
+  showView('home');
+  requestAnimationFrame(() => $('mapAnchor').scrollIntoView({ behavior: 'smooth' }));
+}
+document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => {
+  const v = b.dataset.goto;
+  if (v === 'map') gotoMap(); else showView(v);
+}));
+
+/* ---------- التقدم ---------- */
+function updateProgress(){
+  const pct = Math.round(completed.size / CHAPTERS.length * 100);
+  $('progressPct').textContent = 'تقدمك ' + pct + '%';
+  $('progressPctTxt').textContent = pct + '%';
+  const C = 75.4;
+  $('ringVal').style.strokeDashoffset = C * (1 - pct / 100);
+}
+
+/* ---------- خريطة المغامرات ---------- */
+function renderMap(){
+  $('mapGrid').innerHTML = CHAPTERS.map((c, i) => `
+    <button class="map-card ${completed.has(c.id) ? 'completed' : ''}" data-ch="${i}">
+      ${completed.has(c.id) ? '<span class="map-check">✓</span>' : ''}
+      <div class="row1">
+        <span class="map-num">${String(i + 1).padStart(2, '0')}</span>
+        <span class="map-icon" style="background:${ICON_TILES[i % 10]}">${c.icon}</span>
+        <div><h3>${c.title}</h3><span class="short">${c.short}</span></div>
+      </div>
+      <p class="summary">${c.summary}</p>
+      <div class="map-events">${c.events.map(id => `<span class="ev-chip">${evName(id)}</span>`).join('')}</div>
+      <span class="level-badge ${levelClass(c.level)}">${c.level}</span>
+    </button>`).join('');
+  document.querySelectorAll('.map-card').forEach(b =>
+    b.addEventListener('click', () => openChapter(+b.dataset.ch)));
+}
+
+/* ---------- عرض الفصل ---------- */
+function openChapter(i){
+  currentChapter = i;
+  currentScene = 0;
+  renderChapter();
+  showView('chapter');
+}
+
+function renderChapter(){
+  const c = CHAPTERS[currentChapter];
+  $('crumbCur').textContent = c.title;
+  $('chEyebrow').textContent = 'المغامرة ' + String(c.id).padStart(2, '0') + ' • ' + c.short;
+  $('chIcon').textContent = c.icon;
+  $('chTitle').textContent = c.title;
+  $('chSummary').textContent = c.summary;
+  const lv = $('chLevel');
+  lv.textContent = c.level;
+  lv.className = 'meta-pill ' + levelClass(c.level);
+  $('chEventsCount').textContent = c.events.length + ' أحداث';
+  $('chScenesCount').textContent = c.scenes.length + ' مشاهد';
+  $('chDoneFlag').hidden = !completed.has(c.id);
+
+  renderScene();
+  renderEvidence(c);
+  renderQuiz(c);
+
+  const prev = $('prevChapter');
+  prev.disabled = currentChapter === 0;
+  prev.textContent = currentChapter === 0
+    ? 'بداية الرحلة 🎬'
+    : '← المغامرة ' + String(currentChapter).padStart(2, '0') + ': ' + CHAPTERS[currentChapter - 1].title;
+
+  const next = $('nextChapter');
+  if (currentChapter === CHAPTERS.length - 1){
+    next.textContent = '🏁 عُد إلى الخريطة';
+  } else {
+    next.textContent = 'المغامرة ' + String(currentChapter + 2).padStart(2, '0') + ': ' + CHAPTERS[currentChapter + 1].title + ' ←';
+  }
+}
+
+/* ---------- المشاهد ---------- */
+function renderScene(){
+  const c = CHAPTERS[currentChapter];
+  const s = c.scenes[currentScene];
+  $('sceneLabel').textContent = s.label;
+  $('sceneCount').textContent = String(currentScene + 1).padStart(2, '0') + ' / ' + String(c.scenes.length).padStart(2, '0');
+  $('sceneBarFill').style.width = ((currentScene + 1) / c.scenes.length * 100) + '%';
+  $('speakerAvatar').textContent = s.avatar;
+  $('speakerName').textContent = s.speaker;
+  $('speakerRole').textContent = s.role;
+  $('sceneCaption').textContent = s.caption;
+  $('sceneTitle').textContent = s.title;
+  $('sceneText').innerHTML = s.text.map(t => '<p>' + t + '</p>').join('');
+  $('dialogueText').textContent = s.dialogue;
+  $('memoryText').textContent = s.memory;
+  $('playSceneAudio').onclick = () => sceneNarration(currentChapter, currentScene);
+  $('playChapterAudio').onclick = () => chapterNarration(currentChapter);
+  $('prevScene').disabled = currentScene === 0;
+  $('nextScene').textContent = currentScene === c.scenes.length - 1 ? 'دفتر الأدلة ←' : 'المشهد التالي ←';
+  $('sceneDots').innerHTML = c.scenes.map((_, i) =>
+    `<button class="dot ${i === currentScene ? 'active' : ''}" data-s="${i}" aria-label="المشهد ${i + 1}"></button>`).join('');
+  document.querySelectorAll('.dot').forEach(d =>
+    d.addEventListener('click', () => { currentScene = +d.dataset.s; renderScene(); }));
+}
+
+$('prevScene').addEventListener('click', () => {
+  if (currentScene > 0){ currentScene--; renderScene(); }
+});
+$('nextScene').addEventListener('click', () => {
+  const c = CHAPTERS[currentChapter];
+  if (currentScene < c.scenes.length - 1){
+    currentScene++;
+    renderScene();
+  } else {
+    $('evidenceHead').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    toast('انتهت الحكاية! راجع دفتر الأدلة ثم حل تحدي المحقق 🕵️');
+  }
+});
+
+/* ---------- دفتر الحارس (الأدلة) ---------- */
+function renderEvidence(c){
+  $('evidenceCount').textContent = c.events.length + ' أحداث';
+  $('evidenceGrid').innerHTML = c.events.map(id => {
+    const e = EVENTS[id];
+    return `<article class="event-card">
+      <div class="event-id">${evName(id)}</div>
+      <div class="event-info">
+        <h3>${e.name} <span class="event-ar">• ${e.ar}</span></h3>
+        <span class="channel">${e.channel}</span>
+        <p>${e.meaning}</p>
+        <div class="event-meta">
+          <span class="tag">الحقول: ${e.fields}</span>
+          <span class="tag tag-prio prio-${e.priority}">${e.priority}</span>
+        </div>
+        <div class="event-note note-memory">🧠 ${e.memory}</div>
+        <div class="event-note note-caution">⚠️ ${e.caution}</div>
+        <button class="speak-btn event-audio-btn" type="button" data-audio-event="${id}">🔊 اسمع شرح الحدث بالمصري</button>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+/* ---------- تحدي المحقق ---------- */
+function renderQuiz(c){
+  const q = c.quiz;
+  const already = quizAnswers[c.id] !== undefined;
+  const isDone = completed.has(c.id);
+  const correctSoFar = quizAnswers[c.id] === q.correct;
+  $('quizCard').innerHTML = `
+    <div class="quiz-head"><div class="icon-tile">🕵️</div><h2>ماذا ستفعل الآن؟</h2></div>
+    <p class="quiz-q">${q.q}</p>
+    <div class="answers">${q.options.map((o, i) =>
+      `<button class="answer-btn" data-a="${i}"><span class="letter">${String.fromCharCode(65 + i)}</span><span>${o}</span></button>`).join('')}
+    </div>
+    <div class="answer-feedback ${already ? 'show' : ''}">${already
+      ? (quizAnswers[c.id] === q.correct ? 'أحسنت! ' : 'ليست الإجابة الأدق. ') + q.why : ''}</div>
+    <div class="quiz-actions">
+      <button class="btn btn-green" id="finishChapter" ${correctSoFar ? '' : 'disabled'}>
+        ${isDone ? 'تم إكمال المغامرة ✓' : 'أكمل المغامرة واحفظ تقدمك ←'}
+      </button>
+      <button class="btn" id="revealAnswer" ${already ? 'hidden' : ''}>💡 أرني التفسير</button>
+      <button class="speak-btn" id="speakQuizAudio" type="button">🔊 اسمع السؤال والتفسير</button>
+    </div>`;
+
+  $('speakQuizAudio').addEventListener('click', () => quizNarration(currentChapter));
+  document.querySelectorAll('.answer-btn').forEach(b => b.addEventListener('click', () => {
+    const choice = +b.dataset.a;
+    const fb = $('quizCard').querySelector('.answer-feedback');
+    if (choice === q.correct){
+      quizAnswers[c.id] = choice;
+      saveAnswers();
+      b.classList.add('correct');
+      document.querySelectorAll('.answer-btn').forEach(x => x.disabled = true);
+      fb.classList.add('show');
+      fb.textContent = 'أحسنت! ' + q.why;
+      $('finishChapter').disabled = false;
+      $('revealAnswer').hidden = true;
+    } else {
+      b.classList.add('wrong');
+      fb.classList.add('show');
+      fb.textContent = 'ليست الإجابة الأدق. تذكر القصة، وحاول مرة أخرى.';
+    }
+  }));
+
+  $('finishChapter').addEventListener('click', () => {
+    if (quizAnswers[c.id] !== q.correct){ toast('أجب عن التحدي أولاً 🧪'); return; }
+    completed.add(c.id);
+    saveCompleted();
+    updateProgress();
+    renderMap();
+    renderChapter();
+    toast('أحسنت! اكتملت المغامرة ' + String(c.id).padStart(2, '0') + ' ✓');
+  });
+
+  $('revealAnswer').addEventListener('click', () => {
+    const fb = $('quizCard').querySelector('.answer-feedback');
+    fb.classList.add('show');
+    fb.textContent = 'التفسير: ' + q.why;
+  });
+}
+
+/* ---------- التنقل بين الفصول ---------- */
+$('prevChapter').addEventListener('click', () => {
+  if (currentChapter > 0) openChapter(currentChapter - 1);
+});
+$('nextChapter').addEventListener('click', () => {
+  if (currentChapter < CHAPTERS.length - 1) openChapter(currentChapter + 1);
+  else gotoMap();
+});
+
+/* ---------- مكتبة الأحداث ---------- */
+function renderLibrary(){
+  const list = Object.entries(EVENTS).filter(([id, e]) => {
+    if (libChannel !== 'all' && chanGroup(id, e) !== libChannel) return false;
+    if (libPrio !== 'all' && e.priority !== libPrio) return false;
+    if (libQuery){
+      const hay = (evName(id) + ' ' + id + ' ' + e.name + ' ' + e.ar + ' ' + e.meaning + ' ' + e.channel + ' ' + e.memory).toLowerCase();
+      if (!hay.includes(libQuery)) return false;
+    }
+    return true;
+  });
+  $('libCount').innerHTML = `تُعرض <b>${list.length}</b> بطاقة من أصل ${Object.keys(EVENTS).length}`;
+  $('libraryGrid').innerHTML = list.length ? list.map(([id, e]) => {
+    const g = chanGroup(id, e);
+    const chIdx = CHAPTERS.findIndex(c => c.events.includes(id));
+    return `<div class="flip-card" data-fid="${id}">
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          <div class="top-row">
+            <span class="event-id">${evName(id)}</span>
+            <span class="chan-chip chan-${g}">${CHAN_AR[g]}</span>
+          </div>
+          <h3>${e.name}</h3>
+          <p class="ar">${e.ar}</p>
+          <div class="chips"><span class="tag tag-prio prio-${e.priority}">${e.priority}</span></div>
+          <button class="speak-btn event-audio-btn" type="button" data-audio-event="${id}">🔊 اسمع الحدث</button>
+          <div class="flip-hint"><span class="circle">⟳</span> اضغط لقلب البطاقة</div>
+        </div>
+        <div class="flip-face flip-back">
+          <div><span class="back-label">المعنى التقني:</span><h4>${e.meaning}</h4></div>
+          <div class="back-fields"><span class="back-label">الحقول:</span> ${e.fields}</div>
+          <div class="event-note note-memory">🧠 ${e.memory}</div>
+          <div class="event-note note-caution">⚠️ ${e.caution}</div>
+          ${chIdx >= 0 ? `<button class="open-chapter" data-opench="${chIdx}">📖 من مغامرة: ${CHAPTERS[chIdx].title}</button>` : ''}
+        </div>
+      </div>
+    </div>`;
+  }).join('') : '<div class="empty-state">لم نعثر على نتيجة 🤷 جرّب رقم Event ID أو كلمة مثل Logon أو PowerShell أو Sysmon.</div>';
+
+  document.querySelectorAll('.flip-card').forEach(card =>
+    card.addEventListener('click', ev => {
+      if (ev.target.closest('.open-chapter') || ev.target.closest('.speak-btn')) return;
+      card.classList.toggle('flipped');
+    }));
+  document.querySelectorAll('.open-chapter').forEach(b =>
+    b.addEventListener('click', () => openChapter(+b.dataset.opench)));
+}
+
+function syncPills(){
+  $('channelPills').querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p.dataset.chan === libChannel));
+  $('priorityPills').querySelectorAll('.pill').forEach(p => p.classList.toggle('active', p.dataset.prio === libPrio));
+}
+
+$('channelPills').querySelectorAll('.pill').forEach(p => p.addEventListener('click', () => {
+  libChannel = p.dataset.chan;
+  syncPills();
+  renderLibrary();
+}));
+$('priorityPills').querySelectorAll('.pill').forEach(p => p.addEventListener('click', () => {
+  libPrio = p.dataset.prio;
+  syncPills();
+  renderLibrary();
+}));
+$('libSearch').addEventListener('input', e => {
+  libQuery = e.target.value.trim().toLowerCase();
+  renderLibrary();
+});
+
+/* ---------- البحث الشامل (Ctrl+K) ---------- */
+function openSearch(){
+  $('searchOverlay').classList.add('open');
+  $('globalSearchInput').value = '';
+  renderGlobalResults('');
+  $('globalSearchInput').focus();
+}
+function closeSearch(){ $('searchOverlay').classList.remove('open'); }
+
+function renderGlobalResults(q){
+  const box = $('globalResults');
+  if (!q){
+    box.innerHTML = '<div class="result-empty">اكتب للبحث في 55 حدثاً… جرّب 4624 أو Kerberos أو Sysmon</div>';
+    return;
+  }
+  const res = Object.entries(EVENTS)
+    .filter(([id, e]) => (evName(id) + ' ' + id + ' ' + e.name + ' ' + e.ar + ' ' + e.meaning + ' ' + e.channel + ' ' + e.memory).toLowerCase().includes(q))
+    .slice(0, 10);
+  box.innerHTML = res.length
+    ? res.map(([id, e]) => `<button class="result-item" data-gid="${id}">
+        <span class="event-id">${evName(id)}</span>
+        <div><h4>${e.name} • ${e.ar}</h4><p>${e.channel} — ${e.memory}</p></div>
+      </button>`).join('')
+    : '<div class="result-empty">لا توجد نتائج 🤷 جرّب كلمة أخرى</div>';
+  box.querySelectorAll('.result-item').forEach(it => it.addEventListener('click', () => {
+    const id = it.dataset.gid;
+    closeSearch();
+    showView('library');
+    libChannel = 'all';
+    libPrio = 'all';
+    syncPills();
+    libQuery = evName(id).toLowerCase();
+    $('libSearch').value = evName(id);
+    renderLibrary();
+    requestAnimationFrame(() => {
+      const card = document.querySelector('.flip-card[data-fid="' + id + '"]');
+      if (card){
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.add('flipped');
+      }
+    });
+  }));
+}
+
+document.addEventListener('click', event => {
+  const audioButton = event.target.closest('[data-audio-event]');
+  if (audioButton){
+    event.preventDefault();
+    event.stopPropagation();
+    eventNarration(audioButton.dataset.audioEvent);
+  }
+});
+
+$('openSearchBtn').addEventListener('click', openSearch);
+$('openSearchBtnM').addEventListener('click', () => { $('mobileMenu').classList.remove('open'); openSearch(); });
+$('searchOverlay').addEventListener('click', e => { if (e.target.id === 'searchOverlay') closeSearch(); });
+$('globalSearchInput').addEventListener('input', e => renderGlobalResults(e.target.value.trim().toLowerCase()));
+$('searchGoBtn').addEventListener('click', () => { closeSearch(); showView('library'); });
+
+/* ---------- أزرار عامة ---------- */
+$('startJourney').addEventListener('click', () => openChapter(0));
+$('exploreMap').addEventListener('click', () => $('mapAnchor').scrollIntoView({ behavior: 'smooth' }));
+$('logoBtn').addEventListener('click', () => showView('home'));
+$('progressChip').addEventListener('click', gotoMap);
+$('hamburgerBtn').addEventListener('click', () => $('mobileMenu').classList.toggle('open'));
+$('resetProgress').addEventListener('click', () => {
+  if (confirm('هل تريد إعادة ضبط جميع المغامرات المكتملة؟')){
+    completed.clear();
+    quizAnswers = {};
+    localStorage.removeItem('wct_done');
+    localStorage.removeItem('wct_ans');
+    updateProgress();
+    renderMap();
+    if (!$('view-chapter').hidden) renderChapter();
+    toast('تمت إعادة ضبط التقدم 🔄');
+  }
+});
+
+/* ---------- لوحة المفاتيح ---------- */
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); openSearch(); }
+  if (e.key === 'Escape') closeSearch();
+  if (!$('view-chapter').hidden && !e.target.closest('input')){
+    if (e.key === 'ArrowLeft') $('nextScene').click();
+    if (e.key === 'ArrowRight') $('prevScene').click();
+  }
+});
+
+/* ---------- تشغيل ---------- */
+renderMap();
+renderLibrary();
+updateProgress();
+
+</script>
+</body>
+</html>
