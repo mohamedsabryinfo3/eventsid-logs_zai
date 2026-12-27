@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مدينة Windows العجيبة — حكايات الأحداث | Event IDs</title>
+<meta name="audio-narration-version" content="egyptian-story-v2">
 <meta name="description" content="تعلّم Windows Event IDs عبر حكايات أطفال تفاعلية: اقرأ القصة، افهم الدليل التقني، واختبر نفسك كمحقق SOC L1. 10 مغامرات و55 حدثاً في مدينة Windows العجيبة.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='8' y='8' width='84' height='84' rx='22' fill='%232927CE' stroke='%23060414' stroke-width='6'/%3E%3Cline x1='50' y1='10' x2='50' y2='90' stroke='%23060414' stroke-width='5'/%3E%3Cline x1='10' y1='50' x2='90' y2='50' stroke='%23060414' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23FEE1AD'/%3E%3Ccircle cx='68' cy='32' r='7' fill='%23FEE1AD'/%3E%3Cpath d='M30 72 Q50 84 70 72' stroke='%23FEE1AD' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -658,8 +659,11 @@ footer .foot-head{font-size:1.05rem;font-weight:800;color:var(--yellow);margin-b
 .audio-rate-label{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;margin-inline-start:auto}
 .audio-rate-label select{font:700 .84rem var(--font);border:1.5px solid var(--cream);border-radius:9px;padding:5px;background:var(--paper);color:var(--ink)}
 .audio-hint{font-size:.72rem;line-height:1.45;color:#d8d5d5;margin-top:10px}
+.audio-voice-row{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.82rem;font-weight:700}
+.audio-voice-row label{white-space:nowrap}
+.audio-voice-row select{min-width:0;flex:1;font:700 .82rem var(--font);border:1.5px solid var(--cream);border-radius:9px;padding:6px 8px;background:var(--paper);color:var(--ink)}
 .audio-dock.collapsed{width:auto;min-width:220px;padding:10px 13px}
-.audio-dock.collapsed .audio-current,.audio-dock.collapsed .audio-controls,.audio-dock.collapsed .audio-hint{display:none}
+.audio-dock.collapsed .audio-current,.audio-dock.collapsed .audio-controls,.audio-dock.collapsed .audio-voice-row,.audio-dock.collapsed .audio-hint{display:none}
 @media(max-width:640px){
   .audio-dock{right:10px;bottom:10px;width:calc(100vw - 20px);padding:12px 13px}
   .audio-dock.collapsed{width:auto;min-width:205px}
@@ -850,7 +854,7 @@ footer .foot-head{font-size:1.05rem;font-weight:800;color:var(--yellow);margin-b
           <span class="meta-pill" id="chDoneFlag" hidden>✓ مكتملة</span>
         </div>
         <div class="audio-action-row">
-          <button class="speak-btn" id="playChapterAudio" type="button">🔊 اسمع المغامرة كاملة بالمصري</button>
+          <button class="speak-btn" id="playChapterAudio" type="button">🎙️ احكيلي المغامرة بالمصري</button>
         </div>
       </header>
 
@@ -870,7 +874,7 @@ footer .foot-head{font-size:1.05rem;font-weight:800;color:var(--yellow);margin-b
         <div class="dialogue" id="dialogueText">—</div>
         <div class="memory-box"><span style="font-size:1.4rem" aria-hidden="true">🧠</span><span id="memoryText">—</span></div>
         <div class="audio-action-row">
-          <button class="speak-btn" id="playSceneAudio" type="button">🔊 اسمع الحكاية دي بالمصري</button>
+          <button class="speak-btn" id="playSceneAudio" type="button">🎙️ احكيلي الحكاية</button>
         </div>
         <div class="scene-nav">
           <button class="btn" id="prevScene">→ المشهد السابق</button>
@@ -1010,15 +1014,21 @@ footer .foot-head{font-size:1.05rem;font-weight:800;color:var(--yellow);margin-b
   <div class="audio-controls">
     <button class="audio-control-btn" id="audioToggle" type="button" disabled>▶ تشغيل</button>
     <button class="audio-control-btn secondary" id="audioStop" type="button" disabled>■ إيقاف</button>
-    <label class="audio-rate-label">سرعة الصوت
-      <select id="audioRate" aria-label="سرعة الصوت">
-        <option value="0.82" selected>هادية</option>
-        <option value="0.95">طبيعية</option>
-        <option value="1.08">أسرع</option>
+    <label class="audio-rate-label">سرعة الحكي
+      <select id="audioRate" aria-label="سرعة الحكي">
+        <option value="0.88">هادي ومريح</option>
+        <option value="0.96" selected>طبيعي</option>
+        <option value="1.04">أسرع شوية</option>
       </select>
     </label>
   </div>
-  <p class="audio-hint" id="audioVoiceNote">النطق بالعربية المصرية (ar-EG) عند توفره. الصوت يعتمد على المتصفح والأصوات المثبتة على جهازك.</p>
+  <div class="audio-voice-row">
+    <label for="audioVoiceSelect">🎙️ صوت الراوي</label>
+    <select id="audioVoiceSelect" aria-label="اختيار صوت الراوي">
+      <option value="">جاري تحميل الأصوات...</option>
+    </select>
+  </div>
+  <p class="audio-hint" id="audioVoiceNote">السرد مكتوب بالمصري. اختار صوتاً مصرياً طبيعياً إن كان متاحاً على جهازك؛ جودة الصوت تعتمد على الأصوات التي يوفرها المتصفح والنظام.</p>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1061,66 +1071,83 @@ let speechChunks = [];
 let speechChunkIndex = 0;
 let speechRunToken = 0;
 let speechCurrentLabel = '';
-let speechWasStarted = false;
+let speechTimer = null;
+let speechPausedByUser = false;
 
+/*
+  مهم: المتصفح هو الذي ينطق الصوت. لذلك نكتب النص بصيغة حكي مصري،
+  ونختار أفضل صوت عربي متاح، ونضيف وقفات بين فقرات الحكاية.
+  لا يمكن لـSpeechSynthesis وحده أن يحوّل الصوت إلى أداء ممثل بشري.
+*/
 function egyptianizeNarration(value){
   let text = String(value || '').replace(/\s+/g, ' ').trim();
   const swaps = [
-    [/لا يعني بالضرورة/g, 'مش معناه بالضرورة'],
-    [/لا يثبت وحده/g, 'مش دليل لوحده على'],
+    [/لا يعني بالضرورة/g, 'وده مش معناه بالضرورة'],
+    [/لا يثبت وحده/g, 'وده لوحده مش دليل على'],
     [/لا يثبت/g, 'مش بيثبت'],
     [/ليس دليلاً على/g, 'مش دليل على'],
     [/ليس دليلًا على/g, 'مش دليل على'],
+    [/يشير إلى/g, 'معناه إن'],
+    [/يشير ذلك إلى/g, 'وده معناه إن'],
+    [/عندما يحدث/g, 'لما يحصل'],
     [/عندما حدث ذلك/g, 'ولما ده حصل'],
-    [/بعد مغامرة طويلة/g, 'بعد مغامرة طويلة كده'],
-    [/أريد معرفة/g, 'عايز أعرف'],
-    [/اكتشف فِطين أن/g, 'فِطين اكتشف إن'],
-    [/قال فِطين/g, 'فِطين قال'],
-    [/قال الحارس/g, 'الحارس قال'],
-    [/توقف الحارس وقال/g, 'الحارس وقف وقال'],
+    [/عندما تبدأ/g, 'أول ما تبدأ'],
+    [/عندما/g, 'لما'],
+    [/حينما/g, 'لما'],
+    [/بعد ذلك/g, 'وبعد كده'],
+    [/بعدها/g, 'وبعد كده'],
+    [/ثم/g, 'وبعدين'],
+    [/لذلك/g, 'وعلشان كده'],
+    [/من أجل/g, 'علشان'],
+    [/يحتاج إلى/g, 'محتاج'],
+    [/تحتاج إلى/g, 'محتاجة'],
+    [/يجب أن/g, 'لازم'],
+    [/يجب/g, 'لازم'],
     [/تحقق من/g, 'اتأكد من'],
-    [/ابحث عن/g, 'دور على'],
     [/افحص/g, 'بص على'],
+    [/ابحث عن/g, 'دور على'],
+    [/راجع/g, 'راجع'],
     [/قد يظهر/g, 'ممكن يظهر'],
     [/قد يسجل/g, 'ممكن يسجل'],
     [/قد يكون/g, 'ممكن يكون'],
-    [/عند توفره/g, 'لو متاح'],
+    [/قد ينتج/g, 'ممكن ينتج'],
+    [/عند توفره/g, 'لو موجود'],
     [/عند تفعيل/g, 'لما تفعّل'],
-    [/عندها/g, 'ساعتها'],
-    [/بعد ذلك/g, 'بعد كده'],
-    [/من أجل/g, 'علشان'],
-    [/يحتاج إلى/g, 'محتاج'],
-    [/لا تحكم/g, 'ما تحكمش'],
-    [/لا تحفظ/g, 'ما تحفظش'],
-    [/تم مسح/g, 'اتمسح'],
-    [/تم إنشاء/g, 'اتعمل'],
-    [/عندما/g, 'لما'],
-    [/حينما/g, 'لما'],
+    [/في حال/g, 'لو'],
     [/هذا/g, 'ده'],
     [/هذه/g, 'دي'],
+    [/هؤلاء/g, 'دول'],
     [/الذي/g, 'اللي'],
     [/التي/g, 'اللي'],
     [/الذين/g, 'اللي'],
     [/لكن/g, 'بس'],
-    [/لذلك/g, 'وعلشان كده'],
-    [/ثم/g, 'وبعد كده'],
     [/ليس/g, 'مش'],
-    [/يجب/g, 'لازم'],
-    [/قد/g, 'ممكن'],
-    [/يظهر/g, 'بيظهر'],
+    [/تم مسح/g, 'اتمسح'],
+    [/تم حذف/g, 'اتحذف'],
+    [/تم إنشاء/g, 'اتعمل'],
+    [/تم تسجيل/g, 'اتسجل'],
+    [/تم تثبيت/g, 'اتثبت'],
+    [/تم تغيير/g, 'اتغير'],
+    [/تم طلب/g, 'اتطلب'],
+    [/تم الوصول/g, 'حصل وصول'],
     [/يسجل/g, 'بيسجل'],
-    [/شخص/g, 'واحد'],
-    [/غرفة/g, 'أوضة'],
+    [/يظهر/g, 'بيظهر'],
+    [/يحتوي على/g, 'فيه'],
+    [/يحدث/g, 'بيحصل'],
+    [/تحدث/g, 'بتحصل'],
     [/المستخدم/g, 'اليوزر'],
+    [/المستخدمين/g, 'اليوزرز'],
     [/داخل/g, 'جوه'],
+    [/خارج/g, 'برّه'],
     [/ماذا/g, 'إيه'],
     [/لماذا/g, 'ليه'],
     [/كيف/g, 'إزاي'],
     [/أحسنت/g, 'برافو عليك'],
-    [/تذكر/g, 'افتكر']
+    [/تذكر/g, 'افتكر'],
+    [/تأكد/g, 'اتأكد']
   ];
   for (const [pattern, replacement] of swaps) text = text.replace(pattern, replacement);
-  return text.replace(/\s+([،؛.!؟])/g, '$1').trim();
+  return text.replace(/\s+([،؛.!؟])/g, '$1').replace(/([،؛])\s*/g, '$1 ').trim();
 }
 
 function stripMarkup(html){
@@ -1129,30 +1156,85 @@ function stripMarkup(html){
   return (box.innerText || box.textContent || '').replace(/\s+/g, ' ').trim();
 }
 
-function splitSpeechIntoChunks(text, maxLength = 230){
-  const sentences = String(text || '').split(/(?<=[.!؟?؛。])\s+/u).filter(Boolean);
+function splitSpeechIntoChunks(text, maxLength = 330){
+  const paragraphs = String(text || '').split(/\n{1,}/).map(p => p.trim()).filter(Boolean);
   const chunks = [];
-  let current = '';
-  for (const sentence of sentences.length ? sentences : [String(text || '')]){
-    if (sentence.length > maxLength){
-      const words = sentence.split(/\s+/);
-      for (const word of words){
-        if (current && (current + ' ' + word).length > maxLength){ chunks.push(current); current = ''; }
-        current = current ? current + ' ' + word : word;
+  const source = paragraphs.length ? paragraphs : [String(text || '').trim()];
+  source.forEach((paragraph, paragraphIndex) => {
+    const sentences = paragraph.match(/[^.!؟?؛。]+[.!؟?؛。]?/gu) || [paragraph];
+    let current = '';
+    sentences.forEach(sentence => {
+      sentence = sentence.trim();
+      if (!sentence) return;
+      if (current && (current + ' ' + sentence).length > maxLength){
+        chunks.push({text:current, pause:260});
+        current = sentence;
+      } else {
+        current = current ? current + ' ' + sentence : sentence;
       }
-      continue;
-    }
-    if (current && (current + ' ' + sentence).length > maxLength){ chunks.push(current); current = sentence; }
-    else current = current ? current + ' ' + sentence : sentence;
-  }
-  if (current) chunks.push(current);
+    });
+    if (current) chunks.push({text:current, pause:paragraphIndex === source.length - 1 ? 0 : 560});
+  });
   return chunks;
 }
 
+function getArabicVoices(){
+  if (!('speechSynthesis' in window)) return [];
+  return (window.speechSynthesis.getVoices() || []).filter(v => /^ar([_-]|$)/i.test(v.lang || ''));
+}
+
+function voiceScore(voice){
+  const name = String(voice.name || '').toLowerCase();
+  const lang = String(voice.lang || '').toLowerCase();
+  let score = 0;
+  if (/^ar[-_]eg/i.test(lang)) score += 210;
+  else if (/^ar[-_]sa/i.test(lang)) score += 70;
+  else score += 25;
+  if (/natural|neural|online/i.test(name)) score += 85;
+  if (/salma|salam|egypt/i.test(name)) score += 55;
+  if (voice.localService === false) score += 22;
+  if (/hoda|naayf|majed|zariyah/i.test(name)) score += 8;
+  return score;
+}
+
+function sortedArabicVoices(){
+  return getArabicVoices().slice().sort((a,b) => voiceScore(b) - voiceScore(a));
+}
+
 function availableArabicVoice(){
-  if (!('speechSynthesis' in window)) return null;
-  const voices = window.speechSynthesis.getVoices() || [];
-  return voices.find(v => /^ar[-_]eg/i.test(v.lang || '')) || voices.find(v => /^ar/i.test(v.lang || '')) || null;
+  const voices = getArabicVoices();
+  const selectedUri = $('audioVoiceSelect')?.value;
+  if (selectedUri){
+    const selected = voices.find(v => v.voiceURI === selectedUri);
+    if (selected) return selected;
+  }
+  return sortedArabicVoices()[0] || null;
+}
+
+function populateVoiceSelector(){
+  const select = $('audioVoiceSelect');
+  if (!select) return;
+  const voices = sortedArabicVoices();
+  const previous = select.value;
+  select.innerHTML = '';
+  if (!voices.length){
+    const option = document.createElement('option');
+    option.value = '';
+    option.textContent = 'لا يوجد صوت عربي ظاهر حالياً';
+    select.appendChild(option);
+    updateVoiceNote();
+    return;
+  }
+  voices.forEach((voice, index) => {
+    const option = document.createElement('option');
+    option.value = voice.voiceURI;
+    const quality = /natural|neural|online/i.test(voice.name) || voice.localService === false ? ' — صوت متصل/طبيعي' : '';
+    option.textContent = `${voice.name} (${voice.lang})${quality}`;
+    select.appendChild(option);
+  });
+  if (previous && voices.some(v => v.voiceURI === previous)) select.value = previous;
+  else select.value = voices[0].voiceURI;
+  updateVoiceNote();
 }
 
 function updateSpeechDock(status){
@@ -1162,7 +1244,7 @@ function updateSpeechDock(status){
   if (status) $('audioStatus').textContent = status;
 }
 
-function finishSpeech(message = 'انتهى التشغيل ✓'){
+function finishSpeech(message = 'خلصت الحكاية ✓'){
   $('audioStatus').textContent = message;
   $('audioToggle').textContent = '▶ إعادة';
   $('audioToggle').disabled = !speechChunks.length;
@@ -1175,24 +1257,32 @@ function speakNextChunk(token){
     finishSpeech('خلصت الحكاية ✓');
     return;
   }
-  const utterance = new SpeechSynthesisUtterance(speechChunks[speechChunkIndex++]);
+  const chunk = speechChunks[speechChunkIndex++];
   const voice = availableArabicVoice();
+  const utterance = new SpeechSynthesisUtterance(chunk.text);
   utterance.lang = voice ? voice.lang : 'ar-EG';
   if (voice) utterance.voice = voice;
-  utterance.rate = Number($('audioRate').value || 0.82);
-  utterance.pitch = 1.02;
+  utterance.rate = Number($('audioRate').value || 0.96);
+  utterance.pitch = 1.045;
   utterance.volume = 1;
   utterance.onstart = () => {
     if (token !== speechRunToken) return;
-    $('audioStatus').textContent = '🔊 الراوي بيتكلم دلوقتي';
-    $('audioToggle').textContent = '⏸ إيقاف مؤقت';
+    $('audioStatus').textContent = '🎙️ الراوي بيحكيلك الحكاية';
+    $('audioToggle').textContent = '⏸ وقّف مؤقت';
     $('audioToggle').disabled = false;
     $('audioStop').disabled = false;
   };
-  utterance.onend = () => speakNextChunk(token);
+  utterance.onend = () => {
+    if (token !== speechRunToken) return;
+    if (speechTimer) clearTimeout(speechTimer);
+    speechTimer = setTimeout(() => {
+      speechTimer = null;
+      if (!speechPausedByUser) speakNextChunk(token);
+    }, chunk.pause || 80);
+  };
   utterance.onerror = event => {
     if (token !== speechRunToken || event.error === 'canceled' || event.error === 'interrupted') return;
-    $('audioStatus').textContent = 'حصلت مشكلة في الصوت؛ جرّب تشغيله مرة تانية.';
+    $('audioStatus').textContent = 'الصوت اتعطّل؛ جرّب تختار صوتاً آخر من القائمة.';
     $('audioToggle').textContent = '▶ إعادة';
     $('audioStop').disabled = true;
   };
@@ -1208,13 +1298,14 @@ function playNarration(text, label){
   speechChunks = splitSpeechIntoChunks(spokenText);
   speechChunkIndex = 0;
   speechCurrentLabel = label || 'حكاية من مدينة Windows';
-  speechWasStarted = true;
   speechRunToken++;
   const token = speechRunToken;
+  speechPausedByUser = false;
+  if (speechTimer) clearTimeout(speechTimer);
   window.speechSynthesis.cancel();
   $('audioCurrent').textContent = speechCurrentLabel;
-  updateSpeechDock('⏳ بيجهّز الحكاية...');
-  $('audioToggle').textContent = '⏸ إيقاف مؤقت';
+  updateSpeechDock('🎬 بنجهّز الحكاية...');
+  $('audioToggle').textContent = '⏸ وقّف مؤقت';
   $('audioToggle').disabled = false;
   $('audioStop').disabled = false;
   speakNextChunk(token);
@@ -1224,78 +1315,110 @@ function sceneNarration(chapterIndex, sceneIndex){
   const chapter = CHAPTERS[chapterIndex];
   const scene = chapter && chapter.scenes[sceneIndex];
   if (!scene) return;
-  const paragraphs = scene.text.map(stripMarkup).join(' ');
-  const text = [
-    'يلا نسمع حكاية جديدة من مدينة ويندوز.',
-    'المغامرة: ' + chapter.title,
-    'المشهد: ' + scene.title,
-    scene.caption,
-    'معانا ' + scene.speaker + '، ' + scene.role + '.',
-    paragraphs,
-    'والشخصية بتقول: ' + scene.dialogue,
-    'ومفتاح الحفظ: ' + scene.memory
-  ].filter(Boolean).join(' ');
-  playNarration(text, chapter.title + ' — ' + scene.title);
+  const paragraphs = scene.text.map(stripMarkup).filter(Boolean);
+  const story = [
+    `تعالى نعيش الحكاية دي سوا. إحنا دلوقتي في مدينة ويندوز، في مغامرة ${chapter.title}.`,
+    `المشهد بتاعنا اسمه ${scene.title}. والمكان هو ${scene.caption}. معانا ${scene.speaker}، ودوره ${scene.role}.`,
+    ...paragraphs,
+    `وفطين وقف وسأل: إيه أهم حاجة لازم نفهمها من اللي حصل؟`,
+    `والشخصية ردّت وقالت: ${scene.dialogue}`,
+    `خلي الجملة دي معاك وانت بتراجع: ${scene.memory}`,
+    `وبكده نكون فهمنا المشهد. يلا نكمل باقي المغامرة.`
+  ];
+  playNarration(story.join('\n\n'), chapter.title + ' — ' + scene.title);
 }
 
 function chapterNarration(chapterIndex){
   const chapter = CHAPTERS[chapterIndex];
   if (!chapter) return;
-  const parts = ['أهلاً بيك في المغامرة ' + chapter.id + ': ' + chapter.title + '.', chapter.summary];
+  const parts = [
+    `أهلاً بيك يا بطل. النهارده هنعيش المغامرة رقم ${chapter.id}، واسمها ${chapter.title}.`,
+    `قبل ما نبدأ، خلّي بالك من الفكرة الكبيرة: ${chapter.summary}`
+  ];
   chapter.scenes.forEach((scene, i) => {
-    parts.push('المشهد ' + (i + 1) + ': ' + scene.title + '.');
-    parts.push(scene.text.map(stripMarkup).join(' '));
-    parts.push(scene.dialogue, 'مفتاح الحفظ: ' + scene.memory);
+    parts.push(`ندخل على المشهد رقم ${i + 1}. عنوانه ${scene.title}.`);
+    parts.push(...scene.text.map(stripMarkup));
+    parts.push(`وهنا ${scene.speaker} بيقولنا: ${scene.dialogue}`);
+    parts.push(`ومفتاح الحفظ بتاع المشهد ده: ${scene.memory}`);
   });
-  parts.push('وبكده نكون خلصنا المغامرة. افتكر الفكرة واربط كل حدث بالسياق بتاعه.');
-  playNarration(parts.filter(Boolean).join(' '), 'المغامرة كاملة: ' + chapter.title);
+  parts.push('وبكده خلصت مغامرتنا. قبل ما تمشي، افتكر إن شغل المحقق مش حفظ أرقام وخلاص. إحنا بنربط الحدث بالوقت والحساب والعملية وباقي الأدلة.');
+  playNarration(parts.filter(Boolean).join('\n\n'), 'المغامرة كاملة: ' + chapter.title);
+}
+
+function speakableFields(fields){
+  return String(fields || '').split(/[•|]/).map(x => x.trim()).filter(Boolean).join('، ');
 }
 
 function eventNarration(id){
   const event = EVENTS[id];
   if (!event) return;
-  const idSpoken = id.startsWith('S') ? 'سايسمون ' + id.slice(1) : 'الحدث رقم ' + id;
-  const text = [
-    idSpoken + '.', event.ar + '.', event.name + '.',
-    'القناة: ' + event.channel + '.',
-    'المعنى ببساطة: ' + event.meaning,
-    'مفتاح الحفظ: ' + event.memory,
-    'أهم الحقول: ' + event.fields,
-    'خلي بالك: ' + event.caution
-  ].join(' ');
-  playNarration(text, 'شرح الحدث ' + evName(id));
+  const idSpoken = id.startsWith('S') ? 'سايسمون، الحدث رقم ' + id.slice(1) : 'الحدث رقم ' + id;
+  const story = [
+    `بص يا صاحبي، تخيّل إننا واقفين في مدينة ويندوز، والحارس بينادي المحقق فطين علشان يوريه حاجة حصلت.`,
+    `الحارس فتح الدفتر وقال: عندي تسجيل جديد. ده ${idSpoken}، واسمه التقني ${event.name}.`,
+    `طب إيه اللي حصل بالظبط؟ ${event.memory}، وده معناه ببساطة إن ${event.meaning}`,
+    `فطين هنا ما اكتفاش بالرقم. قال للحارس: ورّيني التفاصيل اللي تساعدني أفهم مين عمل كده، وعلى أنهي جهاز، وإمتى. وأهم الحقول اللي هنراجعها هي: ${speakableFields(event.fields)}.`,
+    `بس قبل ما نحكم، لازم ناخد بالنا من نقطة مهمة: ${event.caution}`,
+    `يبقى افتكرها كده: ${event.memory}. الرقم ده بيدينا دليل، وإحنا كمحققين بنكمّل الصورة من باقي السجلات.`
+  ];
+  playNarration(story.join('\n\n'), 'حكاية الحدث ' + evName(id));
 }
 
 function quizNarration(chapterIndex){
   const chapter = CHAPTERS[chapterIndex];
   if (!chapter) return;
   const q = chapter.quiz;
-  const choices = q.options.map((option, index) => 'الاختيار ' + (index + 1) + ': ' + option).join('. ');
-  playNarration('يلا نراجع سؤال المحقق. ' + q.q + '. ' + choices + '. فكر في الإجابة. والتفسير: ' + q.why,
-    'مراجعة سؤال المحقق — ' + chapter.title);
+  const choices = q.options.map((option, index) => `الاختيار رقم ${index + 1}: ${option}`).join('\n');
+  const story = [
+    `يلا بينا يا محقق. فطين عنده سؤال ليك من مغامرة ${chapter.title}. ركّز واسمع الاختيارات للآخر قبل ما تجاوب.`,
+    q.q,
+    choices,
+    'خد ثانية وفكر: أنهي اختيار هو الأدق؟',
+    `والتفسير هو: ${q.why}`
+  ];
+  playNarration(story.join('\n\n'), 'سؤال المحقق — ' + chapter.title);
 }
 
 $('audioToggle').addEventListener('click', () => {
   if (!('speechSynthesis' in window)) return;
   const synth = window.speechSynthesis;
   if (synth.speaking && !synth.paused){
+    speechPausedByUser = true;
     synth.pause();
-    $('audioStatus').textContent = '⏸ الصوت متوقف مؤقتاً';
-    $('audioToggle').textContent = '▶ استكمال';
+    $('audioStatus').textContent = '⏸ وقفنا الحكاية مؤقتاً';
+    $('audioToggle').textContent = '▶ كمّل الحكاية';
     return;
   }
   if (synth.paused){
+    speechPausedByUser = false;
     synth.resume();
-    $('audioStatus').textContent = '🔊 استكملنا الحكاية';
-    $('audioToggle').textContent = '⏸ إيقاف مؤقت';
+    $('audioStatus').textContent = '🎙️ كملنا الحكاية';
+    $('audioToggle').textContent = '⏸ وقّف مؤقت';
+    return;
+  }
+  if (speechPausedByUser && speechChunks.length){
+    speechPausedByUser = false;
+    $('audioStatus').textContent = '🎙️ كملنا الحكاية';
+    $('audioToggle').textContent = '⏸ وقّف مؤقت';
+    speakNextChunk(speechRunToken);
+    return;
+  }
+  if (speechTimer && speechChunks.length){
+    clearTimeout(speechTimer);
+    speechTimer = null;
+    speechPausedByUser = true;
+    $('audioStatus').textContent = '⏸ وقفنا الحكاية مؤقتاً';
+    $('audioToggle').textContent = '▶ كمّل الحكاية';
     return;
   }
   if (speechChunks.length){
     speechRunToken++;
     const token = speechRunToken;
+    speechPausedByUser = false;
+    if (speechTimer) clearTimeout(speechTimer);
     window.speechSynthesis.cancel();
     speechChunkIndex = 0;
-    $('audioToggle').textContent = '⏸ إيقاف مؤقت';
+    $('audioToggle').textContent = '⏸ وقّف مؤقت';
     $('audioStop').disabled = false;
     speakNextChunk(token);
   }
@@ -1303,9 +1426,11 @@ $('audioToggle').addEventListener('click', () => {
 
 $('audioStop').addEventListener('click', () => {
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  if (speechTimer) clearTimeout(speechTimer);
+  speechPausedByUser = false;
   speechRunToken++;
-  $('audioStatus').textContent = 'تم إيقاف الصوت';
-  $('audioToggle').textContent = '▶ إعادة';
+  $('audioStatus').textContent = 'وقفنا الحكاية';
+  $('audioToggle').textContent = '▶ اسمع من الأول';
   $('audioToggle').disabled = !speechChunks.length;
   $('audioStop').disabled = true;
 });
@@ -1317,15 +1442,37 @@ $('audioMinimize').addEventListener('click', () => {
   $('audioMinimize').setAttribute('aria-label', dock.classList.contains('collapsed') ? 'توسيع مشغل الصوت' : 'تصغير مشغل الصوت');
 });
 
+$('audioVoiceSelect').addEventListener('change', () => {
+  if ('speechSynthesis' in window && window.speechSynthesis.speaking){
+    window.speechSynthesis.cancel();
+    $('audioStatus').textContent = 'تم تغيير صوت الراوي. اضغط إعادة لسماع الحكاية بالصوت الجديد.';
+    $('audioToggle').textContent = '▶ إعادة بالصوت الجديد';
+  }
+  updateVoiceNote();
+});
+
+$('audioRate').addEventListener('change', () => {
+  if ('speechSynthesis' in window && window.speechSynthesis.speaking){
+    $('audioStatus').textContent = 'تم تغيير سرعة الحكي. أعد التشغيل لتطبيقها.';
+  }
+});
+
 function updateVoiceNote(){
   const voice = availableArabicVoice();
-  $('audioVoiceNote').textContent = voice
-    ? 'الصوت العربي المتاح: ' + voice.name + ' (' + voice.lang + '). تم ضبط لغة القراءة على العربية المصرية قدر الإمكان.'
-    : 'النطق بالعربية المصرية (ar-EG) عند توفره. الصوت يعتمد على المتصفح والأصوات المثبتة على جهازك.';
+  const note = $('audioVoiceNote');
+  if (!note) return;
+  if (!voice){
+    note.textContent = 'مفيش صوت عربي ظاهر حالياً. جرّب Microsoft Edge أو ثبّت صوتاً عربياً من إعدادات النظام.';
+    return;
+  }
+  const likelyNatural = /natural|neural|online/i.test(voice.name) || voice.localService === false;
+  note.textContent = `الصوت المختار: ${voice.name} (${voice.lang}). ${likelyNatural ? 'ده صوت متصل/طبيعي بحسب بيانات النظام.' : 'ده صوت النظام المتاح، وقد يظل آلياً. لو عندك صوت Natural اختاره من القائمة.'} السرد نفسه مكتوب بالمصري وبوقفات بين الفقرات.`;
 }
+
 if ('speechSynthesis' in window){
-  updateVoiceNote();
-  window.speechSynthesis.onvoiceschanged = updateVoiceNote;
+  populateVoiceSelector();
+  window.speechSynthesis.onvoiceschanged = populateVoiceSelector;
+  setTimeout(populateVoiceSelector, 500);
 }
 
 let toastTimer;
@@ -1479,7 +1626,7 @@ function renderEvidence(c){
         </div>
         <div class="event-note note-memory">🧠 ${e.memory}</div>
         <div class="event-note note-caution">⚠️ ${e.caution}</div>
-        <button class="speak-btn event-audio-btn" type="button" data-audio-event="${id}">🔊 اسمع شرح الحدث بالمصري</button>
+        <button class="speak-btn event-audio-btn" type="button" data-audio-event="${id}">🎙️ احكيلي الحدث</button>
       </div>
     </article>`;
   }).join('');
@@ -1578,7 +1725,7 @@ function renderLibrary(){
           <h3>${e.name}</h3>
           <p class="ar">${e.ar}</p>
           <div class="chips"><span class="tag tag-prio prio-${e.priority}">${e.priority}</span></div>
-          <button class="speak-btn event-audio-btn" type="button" data-audio-event="${id}">🔊 اسمع الحدث</button>
+          <button class="speak-btn event-audio-btn" type="button" data-audio-event="${id}">🎙️ احكيلي الحدث</button>
           <div class="flip-hint"><span class="circle">⟳</span> اضغط لقلب البطاقة</div>
         </div>
         <div class="flip-face flip-back">
